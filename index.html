@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Curso Obreiro Aprovado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green-dark: #1a6b3a;
+      --green-mid: #2d8f52;
+      --green-light: #4ab870;
+      --green-pale: #e8f5ee;
+      --teal: #2abf8e;
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --text-primary: #1a1e19;
+      --text-secondary: #5c6b5e;
+      --border: #e0e8e2;
+      --radius: 16px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Touch target mínimo recomendado (44px) */
+      --min-touch: 44px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* Safe area para iPhones com notch */
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 0;
+      /* Previne bounce/overscroll lateral indesejado */
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      padding: 3.5rem 1.5rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.25rem;
+      /* Touch target mínimo */
+      min-height: 36px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 8vw, 4.2rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Main content ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      /* Safe area na parte inferior */
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      padding-left: 0.25rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 0.75rem;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      animation: fadeUp 0.4s ease both;
+    }
+
+    /* Hover só em dispositivos com ponteiro fino (mouse) */
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover {
+        box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+        transform: translateY(-2px);
+        border-color: var(--green-light);
+      }
+    }
+
+    /* Feedback de toque em dispositivos touch */
+    .card:active {
+      transform: scale(0.995);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1)  { animation-delay: 0.05s; }
+    .card:nth-child(2)  { animation-delay: 0.10s; }
+    .card:nth-child(3)  { animation-delay: 0.15s; }
+    .card:nth-child(4)  { animation-delay: 0.20s; }
+    .card:nth-child(5)  { animation-delay: 0.25s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.35s; }
+    .card:nth-child(8)  { animation-delay: 0.40s; }
+    .card:nth-child(9)  { animation-delay: 0.45s; }
+    .card:nth-child(10) { animation-delay: 0.50s; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-number {
+      flex-shrink: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 8px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon {
+      flex-shrink: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .card-icon.star {
+      background: #fff8e1;
+      color: #e6a817;
+    }
+
+    .card-icon.book {
+      background: #e8f0fe;
+      color: #3b6de8;
+    }
+
+    .card-icon.check {
+      background: #fce8e8;
+      color: #d63031;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    /* ── Links ── */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0 1.1rem;
+      height: var(--min-touch);       /* touch target mínimo de 44px */
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: all var(--transition);
+      white-space: nowrap;
+      /* Remove highlight de toque no iOS */
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn i {
+      font-size: 0.82rem;
+    }
+
+    .btn-pdf {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      border: 1px solid rgba(42,143,82,0.2);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-pdf:hover {
+        background: var(--green-dark);
+        color: #fff;
+        border-color: var(--green-dark);
+      }
+    }
+    .btn-pdf:active {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green-dark);
+      transform: scale(0.97);
+    }
+
+    .btn-audio {
+      background: #eaf8f3;
+      color: #1a7a5e;
+      border: 1px solid rgba(42,191,142,0.2);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-audio:hover {
+        background: var(--teal);
+        color: #fff;
+        border-color: var(--teal);
+      }
+    }
+    .btn-audio:active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+      transform: scale(0.97);
+    }
+
+    .btn-exam {
+      background: #fef3e8;
+      color: #b56a0e;
+      border: 1px solid rgba(230,168,23,0.25);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-exam:hover {
+        background: #e6a817;
+        color: #fff;
+        border-color: #e6a817;
+      }
+    }
+    .btn-exam:active {
+      background: #e6a817;
+      color: #fff;
+      border-color: #e6a817;
+      transform: scale(0.97);
+    }
+
+    /* ── Special cards ── */
+    .card-special {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .card-special .card-title {
+      color: #fff;
+    }
+
+    .card-special .btn-pdf {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .card-special .btn-pdf:active,
+    .card-special .btn-pdf:hover {
+      background: #fff;
+      color: var(--green-dark);
+    }
+
+    .card-special .btn-audio {
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.9);
+      border-color: rgba(255,255,255,0.2);
+    }
+    .card-special .btn-audio:active,
+    .card-special .btn-audio:hover {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .card-special .btn-exam {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .card-special .btn-exam:active,
+    .card-special .btn-exam:hover {
+      background: #fff;
+      color: var(--green-dark);
+    }
+
+    .card-special .card-number {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    /* ── Prova / senha ── */
+    .prova-hint {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .prova-ok {
+      color: #1a7a5e;
+      margin-bottom: 0.75rem;
+    }
+
+    .prova-input-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .prova-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 1rem;
+      height: var(--min-touch);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      /* 16px previne zoom automático no iOS */
+      font-size: 16px;
+      color: var(--text-primary);
+      background: var(--bg);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .prova-input:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(74,184,112,0.15);
+    }
+    .prova-input.shake {
+      animation: shake 0.35s ease;
+      border-color: #d63031;
+    }
+    .prova-erro {
+      font-size: 0.78rem;
+      color: #d63031;
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 2.5rem 1rem 3rem;
+      }
+
+      .container {
+        padding: 1.5rem 0.9rem 3rem;
+        padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+      }
+
+      .card {
+        padding: 1rem 1.1rem;
+        border-radius: 12px;
+      }
+
+      .card-title {
+        font-size: 1.15rem;
+      }
+
+      .links {
+        gap: 0.5rem;
+      }
+
+      .btn {
+        /* Botões crescem para ocupar melhor o espaço */
+        flex: 1 1 auto;
+        font-size: 0.82rem;
+        padding: 0 0.9rem;
+      }
+
+      /* Linha de senha: empilha verticalmente no celular */
+      .prova-input-row {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .prova-input-row .btn {
+        width: 100%;
+      }
+    }
+
+    /* Telas muito pequenas (< 360px) */
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .card-number,
+      .card-icon {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-badge"><i class="fas fa-cross"></i> Formação Ministerial</div>
+    <h1>Obreiro Aprovado</h1>
+    <p>Material de estudo — apostilas e áudio aulas</p>
+  </header>
+
+  <main class="container">
+
+    <p class="section-label">Aulas do curso</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">1–2</div>
+        <span class="card-title">Aulas 1 e 2</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14i-s-oBgnKhZICDesmP3QIsJmHCu9rTD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/1469EeiUNEwClTYEcW0Mi9Rp1GQJNYh-V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio Aula 1
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14SePvmAktBNk8EJTh0cPXaoDibWGxrH1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio Aula 2
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">3</div>
+        <span class="card-title">Aula 3</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/152Yh9c-MVvpAs_HhmV3OuXe2LoKqCDD9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14S4vx_j2MX-xOMUQR4JS0XlX4CmY6sAA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">4</div>
+        <span class="card-title">Aula 4</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/152A0F3r9gJLI2pevoa9eVRsrAxss68jm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14HBVZtUsfwcgyaPdsmaJm6C1_mJbSPTy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">5</div>
+        <span class="card-title">Aula 5</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/150fL7xg7Vr4LC5jTGIfhnYoEIJWQKZaq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14Do5oTpbsQ71fY1dFiAQ4aMPBJ5zXqaE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">6</div>
+        <span class="card-title">Aula 6</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14wL4k_VJuKD9wf7Qb9ul9DedEiDqnS0W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14C_DQz2Ys9rAk8sr0ShiFNVRY0qIlk7m/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">7</div>
+        <span class="card-title">Aula 7</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14vBkQBtYl5o8em7HJDZ80RdE5uZJovEZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/14BDUWZ2xwAm5ywvfB7jQ0WN8cpqBcW4Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">8</div>
+        <span class="card-title">Aula 8</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14sfmnUNMm4DvofF7CBhJRHG_Bgp6_9p4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Apostila
+        </a>
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/1470tsgJfSTw9Wd_vA3tVp41gPZnO1dKH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-label">Recursos finais</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon star"><i class="fas fa-star"></i></div>
+        <span class="card-title">Mensagem Final</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-audio" href="https://drive.google.com/file/d/146YIoR-S7ixarIM-eH_cWqPve8O_gy1I/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-headphones"></i> Áudio
+        </a>
+      </div>
+    </div>
+
+    <div class="card" id="card-prova">
+      <div class="card-header">
+        <div class="card-icon check"><i class="fas fa-pen-nib"></i></div>
+        <span class="card-title">Prova Final</span>
+      </div>
+
+      <!-- Locked state -->
+      <div id="prova-locked">
+        <p class="prova-hint"><i class="fas fa-lock"></i> Acesso restrito — insira a senha para continuar</p>
+        <div class="prova-input-row">
+          <input
+            type="password"
+            id="prova-senha"
+            class="prova-input"
+            placeholder="Digite a senha..."
+            maxlength="20"
+            autocomplete="current-password"
+            onkeydown="if(event.key==='Enter') verificarSenha()"
+          />
+          <button class="btn btn-exam" onclick="verificarSenha()">
+            <i class="fas fa-unlock-alt"></i> Entrar
+          </button>
+        </div>
+        <p id="prova-erro" class="prova-erro" style="display:none;"><i class="fas fa-times-circle"></i> Senha incorreta. Tente novamente.</p>
+      </div>
+
+      <!-- Unlocked state -->
+      <div id="prova-unlocked" style="display:none;">
+        <p class="prova-hint prova-ok"><i class="fas fa-check-circle"></i> Acesso liberado!</p>
+        <div class="links">
+          <a class="btn btn-exam" href="https://docs.google.com/document/d/1Xp11g3uqe2Zb70ibRUHcteU03k0u0oJE/edit?usp=sharing&ouid=115425656146637835150&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-file-alt"></i> Acessar Prova
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-special">
+      <div class="card-header">
+        <div class="card-icon book" style="background:rgba(255,255,255,0.2);color:#fff;"><i class="fas fa-book"></i></div>
+        <span class="card-title">Apostila Completa</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14jFGxvEPDkzsrjYfBJRL2oHSCnEGul4j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-download"></i> Download
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Curso Obreiro Aprovado &nbsp;·&nbsp; Material de uso exclusivo dos alunos
+  </footer>
+
+  <script>
+    function verificarSenha() {
+      const input = document.getElementById('prova-senha');
+      const erro  = document.getElementById('prova-erro');
+      if (input.value === '3387') {
+        document.getElementById('prova-locked').style.display   = 'none';
+        document.getElementById('prova-unlocked').style.display = 'block';
+      } else {
+        input.classList.remove('shake');
+        void input.offsetWidth; // reflow para reiniciar animação
+        input.classList.add('shake');
+        erro.style.display = 'flex';
+        input.value = '';
+        setTimeout(() => input.classList.remove('shake'), 400);
+      }
+    }
+  </script>
+</body>
+</html>
