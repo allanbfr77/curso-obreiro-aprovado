@@ -6,7 +6,7 @@
   <title>Curso Obreiro Aprovado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     *, *::before, *::after {
@@ -40,7 +40,7 @@
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Outfit', sans-serif;
       background: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
@@ -85,7 +85,7 @@
     }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: clamp(2rem, 8vw, 4.2rem);
       font-weight: 700;
       color: #fff;
@@ -176,7 +176,7 @@
       border-radius: 8px;
       background: var(--green-pale);
       color: var(--green-dark);
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-weight: 700;
       font-size: 1.1rem;
       display: flex;
@@ -211,7 +211,7 @@
     }
 
     .card-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--text-primary);
@@ -243,7 +243,7 @@
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
       border: none;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Outfit', sans-serif;
     }
 
     .btn i {
@@ -356,6 +356,33 @@
       color: #fff;
     }
 
+    .card-special .card-icon {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .card-special .prova-hint {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .card-special .prova-ok {
+      color: #b8f5d4;
+    }
+
+    .card-special .prova-erro {
+      color: #ffc9c9;
+    }
+
+    .card-special .prova-input {
+      background: rgba(255,255,255,0.95);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .card-special .prova-input:focus {
+      border-color: #fff;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+    }
+
     /* ── Prova / senha ── */
     .prova-hint {
       font-size: 0.84rem;
@@ -382,7 +409,7 @@
       height: var(--min-touch);
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Outfit', sans-serif;
       /* 16px previne zoom automático no iOS */
       font-size: 16px;
       color: var(--text-primary);
@@ -625,7 +652,19 @@
       </div>
     </div>
 
-    <div class="card" id="card-prova">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon book"><i class="fas fa-book"></i></div>
+        <span class="card-title">Apostila Completa</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14jFGxvEPDkzsrjYfBJRL2oHSCnEGul4j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-download"></i> Download
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-special" id="card-prova">
       <div class="card-header">
         <div class="card-icon check"><i class="fas fa-pen-nib"></i></div>
         <span class="card-title">Prova Final</span>
@@ -659,18 +698,6 @@
             <i class="fas fa-file-alt"></i> Acessar Prova
           </a>
         </div>
-      </div>
-    </div>
-
-    <div class="card card-special">
-      <div class="card-header">
-        <div class="card-icon book" style="background:rgba(255,255,255,0.2);color:#fff;"><i class="fas fa-book"></i></div>
-        <span class="card-title">Apostila Completa</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14jFGxvEPDkzsrjYfBJRL2oHSCnEGul4j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-download"></i> Download
-        </a>
       </div>
     </div>
 
