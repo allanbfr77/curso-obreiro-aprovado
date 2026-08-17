@@ -1,728 +1,876 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Curso Obreiro Aprovado</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<meta name="description" content="Curso Obreiro Aprovado — apostilas, áudio aulas e prova final. Material exclusivo dos alunos.">
+<title>Obreiro Aprovado — Formação Ministerial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   OBREIRO APROVADO · sistema editorial (tema claro)
+   Títulos: Source Serif 4  ·  Texto e etiquetas: Inter
+   Eixo único alinhado à esquerda
+   ═══════════════════════════════════════════════════════ */
+:root{
+  /* papel */
+  --papel:#faf7f1;
+  --papel-2:#f3eee4;
+  --papel-3:#ffffff;
 
-    :root {
-      --green-dark: #1a6b3a;
-      --green-mid: #2d8f52;
-      --green-light: #4ab870;
-      --green-pale: #e8f5ee;
-      --teal: #2abf8e;
-      --bg: #f7f8f6;
-      --surface: #ffffff;
-      --text-primary: #1a1e19;
-      --text-secondary: #5c6b5e;
-      --border: #e0e8e2;
-      --radius: 16px;
-      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* tinta */
+  --tinta:#1a1917;
+  --tinta-2:#4d4842;
+  --tinta-3:#6b655c;
 
-      /* Touch target mínimo recomendado (44px) */
-      --min-touch: 44px;
-    }
+  /* fios */
+  --rule:rgba(26,25,23,.11);
+  --rule-2:rgba(26,25,23,.22);
 
-    html {
-      scroll-behavior: smooth;
-      /* Safe area para iPhones com notch */
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
-    }
+  /* acentos */
+  --brass:#8a6218;
+  --brass-2:#a97f22;
+  --brass-soft:rgba(138,98,24,.08);
+  --verde:#3f7a54;
+  --alerta:#b0432c;
 
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bg);
-      color: var(--text-primary);
-      min-height: 100vh;
-      padding: 0;
-      /* Previne bounce/overscroll lateral indesejado */
-      overflow-x: hidden;
-    }
+  /* tipografia */
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4','Iowan Old Style',Georgia,serif;
 
-    /* ── Hero ── */
-    .hero {
-      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
-      padding: 3.5rem 1.5rem 4.5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+  /* medidas */
+  --col:1080px;
+  --pad:clamp(1.15rem,4.5vw,3rem);
+  --tap:52px;
+  --e:cubic-bezier(.16,1,.3,1);
+}
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events: none;
-    }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 100px;
-      padding: 0.4rem 1rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 1.25rem;
-      /* Touch target mínimo */
-      min-height: 36px;
-    }
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
-    .hero h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 8vw, 4.2rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.6rem;
-    }
+body{
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  min-height:100svh;
+  overflow-x:hidden;
+  text-align:left;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
 
-    .hero p {
-      font-size: clamp(0.9rem, 3vw, 1rem);
-      color: rgba(255,255,255,0.75);
-      font-weight: 300;
-      letter-spacing: 0.02em;
-    }
+/* textura de papel sutil */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+.page{position:relative;z-index:1}
 
-    /* ── Main content ── */
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-      /* Safe area na parte inferior */
-      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
-    }
+/* ── coluna única, ancorada à esquerda ── */
+.faixa{
+  width:100%;
+  max-width:var(--col);
+  margin-inline:0;              /* sem centralizar */
+  padding-inline:var(--pad);
+}
 
-    /* ── Section label ── */
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-      padding-left: 0.25rem;
-    }
+/* ── ícones SVG ──────────────────────────────── */
+.ico{
+  width:1em;height:1em;
+  flex:0 0 auto;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vertical-align:-.14em;
+  overflow:visible;
+}
+.glifo{width:1.1em;height:1.1em;opacity:.85;stroke-width:1.5}
 
-    /* ── Card ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 0.75rem;
-      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
-      animation: fadeUp 0.4s ease both;
-    }
+/* ── etiquetas (antes maiúsculas espaçadas) ──── */
+.mono{
+  font-family:var(--sans);
+  font-size:.8125rem;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  font-feature-settings:'tnum' 1;
+}
+.serif{font-family:var(--serif)}
 
-    /* Hover só em dispositivos com ponteiro fino (mouse) */
-    @media (hover: hover) and (pointer: fine) {
-      .card:hover {
-        box-shadow: 0 8px 32px rgba(0,0,0,0.07);
-        transform: translateY(-2px);
-        border-color: var(--green-light);
-      }
-    }
+/* ═══════════════════════ CAPA ═══════════════════════ */
+.capa{
+  border-bottom:1px solid var(--rule-2);
+  position:relative;
+}
+.capa .faixa{
+  padding-top:calc(clamp(1.9rem,5vw,2.75rem) + env(safe-area-inset-top));
+  padding-bottom:clamp(2.4rem,6vw,3.25rem);
+}
 
-    /* Feedback de toque em dispositivos touch */
-    .card:active {
-      transform: scale(0.995);
-    }
+.capa-topo{
+  display:flex;justify-content:flex-start;align-items:center;
+  gap:.8rem;
+  color:var(--tinta-3);
+  padding-bottom:clamp(2rem,6vw,3rem);
+  border-bottom:1px solid var(--rule);
+}
+.capa-topo .marca{color:var(--brass);white-space:nowrap;font-weight:600}
+.capa-topo>span+span::before{content:'·';margin-right:.8rem;opacity:.55}
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+.titulo{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.9rem,10vw,5.75rem);
+  line-height:1.0;
+  letter-spacing:-.025em;
+  margin:clamp(1.4rem,4vw,2rem) 0 0;
+}
+.titulo em{
+  display:block;
+  font-style:italic;
+  font-weight:400;
+  color:var(--brass-2);
+}
 
-    .card:nth-child(1)  { animation-delay: 0.05s; }
-    .card:nth-child(2)  { animation-delay: 0.10s; }
-    .card:nth-child(3)  { animation-delay: 0.15s; }
-    .card:nth-child(4)  { animation-delay: 0.20s; }
-    .card:nth-child(5)  { animation-delay: 0.25s; }
-    .card:nth-child(6)  { animation-delay: 0.30s; }
-    .card:nth-child(7)  { animation-delay: 0.35s; }
-    .card:nth-child(8)  { animation-delay: 0.40s; }
-    .card:nth-child(9)  { animation-delay: 0.45s; }
-    .card:nth-child(10) { animation-delay: 0.50s; }
+.capa-base{
+  display:flex;flex-wrap:wrap;
+  justify-content:flex-start;align-items:flex-end;
+  gap:1.6rem clamp(2rem,7vw,5rem);
+  margin-top:clamp(1.6rem,4vw,2.2rem);
+  padding-top:1.5rem;
+  border-top:1px solid var(--rule);
+}
+.capa-base .desc{
+  font-size:1.0625rem;
+  color:var(--tinta-2);
+  max-width:38ch;
+}
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-    }
+/* ficha técnica */
+.ficha{display:flex;gap:clamp(1.5rem,4vw,2.75rem);flex-wrap:wrap}
+.ficha div{white-space:nowrap}
+.ficha .rot{display:block;color:var(--tinta-3);font-size:.8125rem;margin-bottom:.15rem}
+.ficha .val{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.5rem;line-height:1.2;
+  color:var(--tinta);
+}
 
-    .card-number {
-      flex-shrink: 0;
-      width: 2.2rem;
-      height: 2.2rem;
-      border-radius: 8px;
-      background: var(--green-pale);
-      color: var(--green-dark);
-      font-family: 'Fraunces', serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+/* medidor de etapas */
+.medidor{
+  display:flex;align-items:center;gap:.9rem;
+  margin-top:clamp(1.8rem,5vw,2.4rem);
+  max-width:640px;
+}
+.medidor .barra{
+  flex:1;height:4px;border-radius:2px;
+  background:rgba(26,25,23,.11);
+  position:relative;overflow:hidden;
+}
+.medidor .barra i{
+  position:absolute;inset:0 auto 0 0;
+  width:33.33%;
+  background:var(--brass);
+  transition:width .8s var(--e);
+}
+.medidor .rotulo{color:var(--brass);white-space:nowrap;font-weight:600}
 
-    .card-icon {
-      flex-shrink: 0;
-      width: 2.2rem;
-      height: 2.2rem;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
+/* ═══════════════════════ CORPO ═══════════════════════ */
+.corpo{
+  padding-bottom:calc(1rem + env(safe-area-inset-bottom));
+}
 
-    .card-icon.star {
-      background: #fff8e1;
-      color: #e6a817;
-    }
+.parte{padding:clamp(2.4rem,7vw,3.5rem) 0 0}
 
-    .card-icon.book {
-      background: #e8f0fe;
-      color: #3b6de8;
-    }
+.parte-cab{
+  display:flex;align-items:baseline;gap:.9rem;
+  padding-bottom:.9rem;
+  border-bottom:1px solid var(--rule-2);
+  margin-bottom:.5rem;
+}
+.parte-cab .idx{
+  color:var(--brass);flex:0 0 auto;font-weight:600;
+  font-size:.875rem;letter-spacing:.02em;
+}
+.parte-cab h2{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.15;
+  letter-spacing:-.015em;
+  flex:1;
+  min-width:0;
+}
+.parte-cab .estado{color:var(--tinta-3);flex:0 0 auto;white-space:nowrap}
+.parte-cab .estado.on{color:var(--verde);font-weight:600}
 
-    .card-icon.check {
-      background: #fce8e8;
-      color: #d63031;
-    }
+/* ── LINHAS DE AULA ─────────────────────────── */
+.indice{list-style:none}
 
-    .card-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
+.linha{
+  display:grid;
+  grid-template-columns:3.75rem 1fr;
+  align-items:start;
+  gap:0 1.25rem;
+  padding:clamp(1.25rem,3vw,1.6rem) 0;
+  border-bottom:1px solid var(--rule);
+  transition:background .45s var(--e);
+  animation:entra .6s var(--e) both;
+}
+@media (hover:hover) and (pointer:fine){
+  .linha:hover{background:var(--brass-soft)}
+  .linha:hover .num{color:var(--brass);opacity:1}
+}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.indice li:nth-child(1) .linha{animation-delay:.03s}
+.indice li:nth-child(2) .linha{animation-delay:.07s}
+.indice li:nth-child(3) .linha{animation-delay:.11s}
+.indice li:nth-child(4) .linha{animation-delay:.15s}
+.indice li:nth-child(5) .linha{animation-delay:.19s}
+.indice li:nth-child(6) .linha{animation-delay:.23s}
+.indice li:nth-child(7) .linha{animation-delay:.27s}
 
-    /* ── Links ── */
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
+.num{
+  font-family:var(--serif);
+  font-size:2rem;
+  line-height:1.15;
+  font-weight:600;
+  color:var(--tinta);
+  opacity:.32;
+  letter-spacing:-.02em;
+  font-feature-settings:'tnum' 1;
+  transition:color .35s var(--e),opacity .35s var(--e);
+  grid-row:1 / span 2;
+}
+.num small{font-size:.55em;opacity:.75}
+.num .ico{width:.9em;height:.9em;stroke-width:1.2;vertical-align:-.06em}
+.liberado .num{color:var(--brass);opacity:.65}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0 1.1rem;
-      height: var(--min-touch);       /* touch target mínimo de 44px */
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      transition: all var(--transition);
-      white-space: nowrap;
-      /* Remove highlight de toque no iOS */
-      -webkit-tap-highlight-color: transparent;
-      cursor: pointer;
-      border: none;
-      font-family: 'Outfit', sans-serif;
-    }
+.linha h3{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.25rem,3.5vw,1.4rem);
+  line-height:1.3;
+  letter-spacing:-.01em;
+  margin-bottom:.1rem;
+}
+.linha .nota{
+  color:var(--tinta-2);
+  font-size:.9375rem;
+  line-height:1.5;
+  margin-bottom:.9rem;
+}
 
-    .btn i {
-      font-size: 0.82rem;
-    }
+/* ── AÇÕES ──────────────────────────────────── */
+.acoes{display:flex;flex-wrap:wrap;gap:.5rem}
 
-    .btn-pdf {
-      background: var(--green-pale);
-      color: var(--green-dark);
-      border: 1px solid rgba(42,143,82,0.2);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-pdf:hover {
-        background: var(--green-dark);
-        color: #fff;
-        border-color: var(--green-dark);
-      }
-    }
-    .btn-pdf:active {
-      background: var(--green-dark);
-      color: #fff;
-      border-color: var(--green-dark);
-      transform: scale(0.97);
-    }
+.acao{
+  display:inline-flex;align-items:center;gap:.5rem;
+  min-height:var(--tap);
+  padding:0 1.1rem;
+  border:1px solid var(--rule-2);
+  border-radius:6px;
+  background:var(--papel-3);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-size:.9375rem;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  text-decoration:none;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .3s var(--e),color .3s var(--e),border-color .3s var(--e);
+  -webkit-tap-highlight-color:transparent;
+}
+.acao .glifo{font-size:1.05rem;line-height:1;opacity:.75}
+.acao:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
-    .btn-audio {
-      background: #eaf8f3;
-      color: #1a7a5e;
-      border: 1px solid rgba(42,191,142,0.2);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-audio:hover {
-        background: var(--teal);
-        color: #fff;
-        border-color: var(--teal);
-      }
-    }
-    .btn-audio:active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-      transform: scale(0.97);
-    }
+@media (hover:hover) and (pointer:fine){
+  .acao:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+  .acao.dourado:hover{background:var(--brass);color:#fff;border-color:var(--brass)}
+}
+.acao:active{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.acao.dourado{border-color:rgba(138,98,24,.4);color:var(--brass)}
+.acao.dourado:active{background:var(--brass);color:#fff;border-color:var(--brass)}
 
-    .btn-exam {
-      background: #fef3e8;
-      color: #b56a0e;
-      border: 1px solid rgba(230,168,23,0.25);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-exam:hover {
-        background: #e6a817;
-        color: #fff;
-        border-color: #e6a817;
-      }
-    }
-    .btn-exam:active {
-      background: #e6a817;
-      color: #fff;
-      border-color: #e6a817;
-      transform: scale(0.97);
-    }
+.acao.solida{
+  background:var(--tinta);color:var(--papel);border-color:var(--tinta);font-weight:600;
+}
+.acao.solida.dourado{background:var(--brass);border-color:var(--brass);color:#fff}
+.acao.solida:active{opacity:.85}
 
-    /* ── Special cards ── */
-    .card-special {
-      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
-      border-color: transparent;
-      color: #fff;
-    }
+/* ═══════════════════════ BLOQUEIOS ═══════════════════════ */
+.selo{
+  border:1px solid var(--rule-2);
+  border-radius:8px;
+  padding:clamp(1.6rem,5vw,2.4rem);
+  margin-top:1.5rem;
+  text-align:left;
+  position:relative;
+  background:
+    repeating-linear-gradient(-45deg,
+      rgba(26,25,23,.02) 0 10px,
+      transparent 10px 20px),
+    var(--papel-2);
+}
+.selo.aberto{border:0;border-radius:0;background:none;padding:clamp(.9rem,4vw,1.4rem) 0 0}
 
-    .card-special .card-title {
-      color: #fff;
-    }
+.chave{
+  display:block;
+  color:var(--brass);
+  margin-bottom:.9rem;
+  line-height:0;
+}
+.chave .ico{
+  width:2.25rem;
+  height:2.25rem;
+  stroke-width:1.15;
+}
+.selo h3{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.4rem,4.5vw,1.75rem);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  margin-bottom:.4rem;
+}
+.selo .lead{
+  color:var(--tinta-2);
+  font-size:1rem;
+  max-width:52ch;
+  margin:0 0 1.3rem;
+}
 
-    .card-special .btn-pdf {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border-color: rgba(255,255,255,0.25);
-    }
-    .card-special .btn-pdf:active,
-    .card-special .btn-pdf:hover {
-      background: #fff;
-      color: var(--green-dark);
-    }
+.previa{
+  display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem 1.4rem;
+  color:var(--tinta-3);
+  margin-bottom:1.4rem;
+}
+.previa span{display:inline-flex;align-items:center;gap:.45rem}
 
-    .card-special .btn-audio {
-      background: rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.9);
-      border-color: rgba(255,255,255,0.2);
-    }
-    .card-special .btn-audio:active,
-    .card-special .btn-audio:hover {
-      background: rgba(255,255,255,0.25);
-      color: #fff;
-    }
+/* formulário */
+.form{
+  display:flex;gap:.5rem;
+  max-width:430px;margin:0;
+}
+.campo{position:relative;flex:1;min-width:0}
+.campo input{
+  width:100%;
+  min-height:var(--tap);
+  padding:0 3rem 0 1rem;
+  border:1px solid var(--rule-2);
+  border-radius:6px;
+  background:var(--papel-3);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-size:16px;              /* evita zoom no iOS */
+  font-weight:500;
+  letter-spacing:.18em;
+  text-align:left;
+  outline:none;
+  transition:border-color .3s var(--e),box-shadow .3s var(--e);
+  -webkit-appearance:none;appearance:none;
+}
+.campo input::placeholder{letter-spacing:0;font-size:.9375rem;font-weight:400;color:var(--tinta-3);text-transform:none}
+.campo input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(138,98,24,.14)}
 
-    .card-special .btn-exam {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border-color: rgba(255,255,255,0.25);
-    }
-    .card-special .btn-exam:active,
-    .card-special .btn-exam:hover {
-      background: #fff;
-      color: var(--green-dark);
-    }
+.olho{
+  position:absolute;right:0;top:0;bottom:0;
+  width:46px;
+  display:grid;place-items:center;
+  background:none;border:0;cursor:pointer;
+  color:var(--tinta-3);
+  -webkit-tap-highlight-color:transparent;
+}
+.olho .ico{width:1.2rem;height:1.2rem;stroke-width:1.5}
+.olho:hover{color:var(--tinta)}
 
-    .card-special .card-number {
-      background: rgba(255,255,255,0.2);
-      color: #fff;
-    }
+.aviso{
+  display:none;
+  font-family:var(--sans);
+  font-size:.9375rem;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--alerta);
+  margin-top:.9rem;
+}
+.aviso.mostra{display:flex;align-items:center;gap:.4rem}
 
-    .card-special .card-icon {
-      background: rgba(255,255,255,0.2);
-      color: #fff;
-    }
+.tremer{animation:tremer .4s var(--e)}
+@keyframes tremer{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
 
-    .card-special .prova-hint {
-      color: rgba(255,255,255,0.82);
-    }
+/* estado liberado */
+.liberado{display:none}
+.selo.aberto .trancado{display:none}
+.selo.aberto .liberado{display:block;animation:entra .5s var(--e) both}
 
-    .card-special .prova-ok {
-      color: #b8f5d4;
-    }
+.selo-liberado{
+  display:inline-flex;align-items:center;gap:.45rem;
+  color:var(--verde);
+  font-weight:600;
+  padding-bottom:.5rem;
+  border-bottom:1px solid rgba(63,122,84,.35);
+  margin-bottom:.4rem;
+}
 
-    .card-special .prova-erro {
-      color: #ffc9c9;
-    }
+.retrancar{
+  display:inline-flex;align-items:center;gap:.45rem;
+  margin-top:1.3rem;
+  background:none;border:0;cursor:pointer;
+  color:var(--tinta-3);
+  font-family:var(--sans);
+  font-size:.875rem;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  padding:.5rem 0;
+  -webkit-tap-highlight-color:transparent;
+}
+.retrancar:hover{color:var(--tinta);text-decoration:underline}
 
-    .card-special .prova-input {
-      background: rgba(255,255,255,0.95);
-      border-color: rgba(255,255,255,0.35);
-    }
+/* ═══════════════════════ RODAPÉ ═══════════════════════ */
+.rodape{
+  margin-top:clamp(2.8rem,7vw,4rem);
+  border-top:1px solid var(--rule-2);
+  color:var(--tinta-3);
+}
+.rodape .faixa{
+  padding-top:clamp(1.8rem,5vw,2.5rem);
+  padding-bottom:calc(clamp(1.8rem,5vw,2.5rem) + env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;gap:.6rem 2rem;
+  justify-content:flex-start;align-items:baseline;
+}
+.rodape .sigla{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.25rem;color:var(--tinta-2);
+  letter-spacing:-.01em;
+}
 
-    .card-special .prova-input:focus {
-      border-color: #fff;
-      box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
-    }
+/* ═══════════════════════ MOBILE ═══════════════════════ */
+@media (max-width:640px){
+  body{font-size:16px}
+  .capa-topo{font-size:.8125rem;gap:.75rem}
+  .linha{grid-template-columns:2.6rem 1fr;gap:0 .9rem}
+  .num{font-size:1.6rem}
+  .acoes{gap:.45rem}
+  .acao{flex:1 1 calc(50% - .25rem);padding:0 .75rem;font-size:.875rem;justify-content:center}
+  .acao:only-child{flex:0 1 auto}
+  .form{flex-direction:column;max-width:none}
+  .form .acao{width:100%;flex:none}
+  .capa-base{flex-direction:column;align-items:flex-start}
+  .parte-cab{flex-wrap:wrap;gap:.3rem .8rem}
+  .parte-cab h2{flex:1 1 100%;order:2}
+  .parte-cab .estado{order:3;margin-left:0}
+}
 
-    /* ── Prova / senha ── */
-    .prova-hint {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .prova-ok {
-      color: #1a7a5e;
-      margin-bottom: 0.75rem;
-    }
+@media (max-width:380px){
+  .acao{flex:1 1 100%}
+}
 
-    .prova-input-row {
-      display: flex;
-      gap: 0.6rem;
-    }
-
-    .prova-input {
-      flex: 1;
-      min-width: 0;
-      padding: 0 1rem;
-      height: var(--min-touch);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: 'Outfit', sans-serif;
-      /* 16px previne zoom automático no iOS */
-      font-size: 16px;
-      color: var(--text-primary);
-      background: var(--bg);
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .prova-input:focus {
-      border-color: var(--green-light);
-      box-shadow: 0 0 0 3px rgba(74,184,112,0.15);
-    }
-    .prova-input.shake {
-      animation: shake 0.35s ease;
-      border-color: #d63031;
-    }
-    .prova-erro {
-      font-size: 0.78rem;
-      color: #d63031;
-      margin-top: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-
-    /* ── Divider ── */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 1.5rem 0;
-    }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Mobile ── */
-    @media (max-width: 480px) {
-      .hero {
-        padding: 2.5rem 1rem 3rem;
-      }
-
-      .container {
-        padding: 1.5rem 0.9rem 3rem;
-        padding-bottom: calc(3rem + env(safe-area-inset-bottom));
-      }
-
-      .card {
-        padding: 1rem 1.1rem;
-        border-radius: 12px;
-      }
-
-      .card-title {
-        font-size: 1.15rem;
-      }
-
-      .links {
-        gap: 0.5rem;
-      }
-
-      .btn {
-        /* Botões crescem para ocupar melhor o espaço */
-        flex: 1 1 auto;
-        font-size: 0.82rem;
-        padding: 0 0.9rem;
-      }
-
-      /* Linha de senha: empilha verticalmente no celular */
-      .prova-input-row {
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      .prova-input-row .btn {
-        width: 100%;
-      }
-    }
-
-    /* Telas muito pequenas (< 360px) */
-    @media (max-width: 360px) {
-      .hero h1 {
-        font-size: 1.9rem;
-      }
-
-      .card-number,
-      .card-icon {
-        width: 2rem;
-        height: 2rem;
-        font-size: 0.95rem;
-      }
-    }
-  </style>
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-badge"><i class="fas fa-cross"></i> Formação Ministerial</div>
-    <h1>Obreiro Aprovado</h1>
-    <p>Material de estudo — apostilas e áudio aulas</p>
-  </header>
+<!-- ═══ BIBLIOTECA DE ÍCONES SVG ═══ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5"/>
+  </symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24">
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+    <path d="M4 14h2.2a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1H5.6A1.6 1.6 0 0 1 4 17.9z"/>
+    <path d="M20 14h-2.2a1 1 0 0 0-1 1v3.5a1 1 0 0 0 1 1h.6a1.6 1.6 0 0 0 1.6-1.6z"/>
+  </symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24">
+    <path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5"/>
+    <path d="M4.5 17v2a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2"/>
+  </symbol>
+  <symbol id="i-pena" viewBox="0 0 24 24">
+    <path d="M12 2.5c3.4 2.7 5 5.7 5 8.6 0 2.4-1.2 4.3-2.6 5.6H9.6C8.2 15.4 7 13.5 7 11.1c0-2.9 1.6-5.9 5-8.6Z"/>
+    <path d="M12 8.6v4.2M10.2 16.7h3.6l-1.1 4.8h-1.4z"/>
+  </symbol>
+  <symbol id="i-selo" viewBox="0 0 24 24">
+    <circle cx="12" cy="9.5" r="6"/>
+    <path d="M12 6.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/>
+    <path d="M8.6 14.8 7 21.5l5-2.3 5 2.3-1.6-6.7"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2"/>
+    <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 14.5v2.5"/>
+  </symbol>
+  <symbol id="i-destrancar" viewBox="0 0 24 24">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2"/>
+    <path d="M8 10.5V7.8a4 4 0 0 1 7.8-1.2M12 14.5v2.5"/>
+  </symbol>
+  <symbol id="i-olho" viewBox="0 0 24 24">
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+    <circle cx="12" cy="12" r="2.8"/>
+  </symbol>
+  <symbol id="i-olho-off" viewBox="0 0 24 24">
+    <path d="M9.6 6c.8-.2 1.6-.3 2.4-.3 6 0 9.5 6.3 9.5 6.3s-1 1.8-2.8 3.4M6.2 8C3.9 9.6 2.5 12 2.5 12s3.5 6.3 9.5 6.3c1.4 0 2.6-.3 3.7-.8"/>
+    <path d="M10 10a2.8 2.8 0 0 0 4 4M4 4l16 16"/>
+  </symbol>
+</svg>
 
-  <main class="container">
+<div class="page">
 
-    <p class="section-label">Aulas do curso</p>
+<!-- ═════════════ CAPA ═════════════ -->
+<header class="capa">
+  <div class="faixa">
+  <div class="capa-topo mono">
+    <span class="marca">Formação Ministerial</span>
+    <span>Material do aluno</span>
+  </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">1–2</div>
-        <span class="card-title">Aulas 1 e 2</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14i-s-oBgnKhZICDesmP3QIsJmHCu9rTD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/1469EeiUNEwClTYEcW0Mi9Rp1GQJNYh-V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio Aula 1
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14SePvmAktBNk8EJTh0cPXaoDibWGxrH1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio Aula 2
-        </a>
-      </div>
+  <h1 class="titulo">Obreiro<em>Aprovado</em></h1>
+
+  <div class="capa-base">
+    <p class="desc">Trilha completa de estudo: oito aulas com apostila e áudio, avaliação final e material de encerramento.</p>
+    <div class="ficha mono">
+      <div><span class="rot">Aulas</span><span class="val serif">08</span></div>
+      <div><span class="rot">Etapas</span><span class="val serif">03</span></div>
+      <div><span class="rot">Formato</span><span class="val serif">PDF · Áudio</span></div>
+    </div>
+  </div>
+
+  <div class="medidor">
+    <span class="rotulo mono" id="rotulo-etapa">Etapa 01 / 03</span>
+    <span class="barra"><i id="barra-etapa"></i></span>
+  </div>
+  </div>
+</header>
+
+<main class="corpo faixa">
+
+  <!-- ═════════════ PARTE I — AULAS ═════════════ -->
+  <section class="parte">
+    <div class="parte-cab">
+      <span class="idx mono">Parte I</span>
+      <h2>Aulas do curso</h2>
+      <span class="estado mono on">Livre</span>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">3</div>
-        <span class="card-title">Aula 3</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/152Yh9c-MVvpAs_HhmV3OuXe2LoKqCDD9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14S4vx_j2MX-xOMUQR4JS0XlX4CmY6sAA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
+    <ul class="indice">
 
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">4</div>
-        <span class="card-title">Aula 4</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/152A0F3r9gJLI2pevoa9eVRsrAxss68jm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14HBVZtUsfwcgyaPdsmaJm6C1_mJbSPTy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">5</div>
-        <span class="card-title">Aula 5</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/150fL7xg7Vr4LC5jTGIfhnYoEIJWQKZaq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14Do5oTpbsQ71fY1dFiAQ4aMPBJ5zXqaE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">6</div>
-        <span class="card-title">Aula 6</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14wL4k_VJuKD9wf7Qb9ul9DedEiDqnS0W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14C_DQz2Ys9rAk8sr0ShiFNVRY0qIlk7m/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">7</div>
-        <span class="card-title">Aula 7</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14vBkQBtYl5o8em7HJDZ80RdE5uZJovEZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/14BDUWZ2xwAm5ywvfB7jQ0WN8cpqBcW4Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-number">8</div>
-        <span class="card-title">Aula 8</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14sfmnUNMm4DvofF7CBhJRHG_Bgp6_9p4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-file-pdf"></i> Apostila
-        </a>
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/1470tsgJfSTw9Wd_vA3tVp41gPZnO1dKH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-    <p class="section-label">Recursos finais</p>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-icon star"><i class="fas fa-star"></i></div>
-        <span class="card-title">Mensagem Final</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-audio" href="https://drive.google.com/file/d/146YIoR-S7ixarIM-eH_cWqPve8O_gy1I/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-headphones"></i> Áudio
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-icon book"><i class="fas fa-book"></i></div>
-        <span class="card-title">Apostila Completa</span>
-      </div>
-      <div class="links">
-        <a class="btn btn-pdf" href="https://drive.google.com/file/d/14jFGxvEPDkzsrjYfBJRL2oHSCnEGul4j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-download"></i> Download
-        </a>
-      </div>
-    </div>
-
-    <div class="card card-special" id="card-prova">
-      <div class="card-header">
-        <div class="card-icon check"><i class="fas fa-pen-nib"></i></div>
-        <span class="card-title">Prova Final</span>
-      </div>
-
-      <!-- Locked state -->
-      <div id="prova-locked">
-        <p class="prova-hint"><i class="fas fa-lock"></i> Acesso restrito — insira a senha para continuar</p>
-        <div class="prova-input-row">
-          <input
-            type="password"
-            id="prova-senha"
-            class="prova-input"
-            placeholder="Digite a senha..."
-            maxlength="20"
-            autocomplete="current-password"
-            onkeydown="if(event.key==='Enter') verificarSenha()"
-          />
-          <button class="btn btn-exam" onclick="verificarSenha()">
-            <i class="fas fa-unlock-alt"></i> Entrar
-          </button>
+      <li><div class="linha">
+        <span class="num">1<small>·2</small></span>
+        <div>
+          <h3>Introdução e Fundamentos</h3>
+          <p class="nota">Aulas 1 e 2 · apostila conjunta</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/14i-s-oBgnKhZICDesmP3QIsJmHCu9rTD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/1469EeiUNEwClTYEcW0Mi9Rp1GQJNYh-V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio 1</a>
+            <a class="acao" href="https://drive.google.com/file/d/14SePvmAktBNk8EJTh0cPXaoDibWGxrH1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio 2</a>
+          </div>
         </div>
-        <p id="prova-erro" class="prova-erro" style="display:none;"><i class="fas fa-times-circle"></i> Senha incorreta. Tente novamente.</p>
-      </div>
+      </div></li>
 
-      <!-- Unlocked state -->
-      <div id="prova-unlocked" style="display:none;">
-        <p class="prova-hint prova-ok"><i class="fas fa-check-circle"></i> Acesso liberado!</p>
-        <div class="links">
-          <a class="btn btn-exam" href="https://docs.google.com/document/d/1Xp11g3uqe2Zb70ibRUHcteU03k0u0oJE/edit?usp=sharing&ouid=115425656146637835150&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-file-alt"></i> Acessar Prova
-          </a>
+      <li><div class="linha">
+        <span class="num">3</span>
+        <div>
+          <h3>Aula 3</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/152Yh9c-MVvpAs_HhmV3OuXe2LoKqCDD9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/14S4vx_j2MX-xOMUQR4JS0XlX4CmY6sAA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
         </div>
-      </div>
+      </div></li>
+
+      <li><div class="linha">
+        <span class="num">4</span>
+        <div>
+          <h3>Aula 4</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/152A0F3r9gJLI2pevoa9eVRsrAxss68jm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/14HBVZtUsfwcgyaPdsmaJm6C1_mJbSPTy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
+        </div>
+      </div></li>
+
+      <li><div class="linha">
+        <span class="num">5</span>
+        <div>
+          <h3>Aula 5</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/150fL7xg7Vr4LC5jTGIfhnYoEIJWQKZaq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/14Do5oTpbsQ71fY1dFiAQ4aMPBJ5zXqaE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
+        </div>
+      </div></li>
+
+      <li><div class="linha">
+        <span class="num">6</span>
+        <div>
+          <h3>Aula 6</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/14wL4k_VJuKD9wf7Qb9ul9DedEiDqnS0W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/14C_DQz2Ys9rAk8sr0ShiFNVRY0qIlk7m/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
+        </div>
+      </div></li>
+
+      <li><div class="linha">
+        <span class="num">7</span>
+        <div>
+          <h3>Aula 7</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/14vBkQBtYl5o8em7HJDZ80RdE5uZJovEZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/14BDUWZ2xwAm5ywvfB7jQ0WN8cpqBcW4Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
+        </div>
+      </div></li>
+
+      <li><div class="linha">
+        <span class="num">8</span>
+        <div>
+          <h3>Aula 8</h3>
+          <p class="nota">Apostila · áudio</p>
+          <div class="acoes">
+            <a class="acao" href="https://drive.google.com/file/d/14sfmnUNMm4DvofF7CBhJRHG_Bgp6_9p4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila</a>
+            <a class="acao" href="https://drive.google.com/file/d/1470tsgJfSTw9Wd_vA3tVp41gPZnO1dKH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio</a>
+          </div>
+        </div>
+      </div></li>
+
+    </ul>
+  </section>
+
+  <!-- ═════════════ PARTE II — PROVA FINAL ═════════════ -->
+  <section class="parte">
+    <div class="parte-cab">
+      <span class="idx mono">Parte II</span>
+      <h2>Prova final</h2>
+      <span class="estado mono" id="estado-1">Bloqueado</span>
     </div>
 
-  </main>
+    <div class="selo" id="selo-1">
+      <div class="trancado">
+        <span class="chave"><svg class="ico" aria-hidden="true"><use href="#i-pena" xlink:href="#i-pena"/></svg></span>
+        <h3>Primeiro bloqueio</h3>
+        <p class="lead">A avaliação do curso é liberada por senha. Informe o código recebido.</p>
 
-  <footer>
-    Curso Obreiro Aprovado &nbsp;·&nbsp; Material de uso exclusivo dos alunos
-  </footer>
+        <div class="previa mono">
+          <span><svg class="ico" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Prova Final</span>
+        </div>
 
-  <script>
-    function verificarSenha() {
-      const input = document.getElementById('prova-senha');
-      const erro  = document.getElementById('prova-erro');
-      if (input.value === '3387') {
-        document.getElementById('prova-locked').style.display   = 'none';
-        document.getElementById('prova-unlocked').style.display = 'block';
-      } else {
-        input.classList.remove('shake');
-        void input.offsetWidth; // reflow para reiniciar animação
-        input.classList.add('shake');
-        erro.style.display = 'flex';
-        input.value = '';
-        setTimeout(() => input.classList.remove('shake'), 400);
-      }
-    }
-  </script>
+        <form class="form" onsubmit="return abrir(event,1)">
+          <div class="campo">
+            <input type="password" id="senha-1" placeholder="Código" maxlength="24"
+                   inputmode="numeric" autocomplete="off" aria-label="Senha do primeiro bloqueio">
+            <button type="button" class="olho" onclick="alternar(1)" aria-label="Mostrar senha"><svg class="ico" aria-hidden="true"><use id="olho-1" href="#i-olho" xlink:href="#i-olho"/></svg></button>
+          </div>
+          <button type="submit" class="acao solida"><svg class="ico glifo" aria-hidden="true"><use href="#i-destrancar" xlink:href="#i-destrancar"/></svg> Liberar</button>
+        </form>
+
+        <p class="aviso" id="aviso-1"><svg class="ico" aria-hidden="true"><use href="#i-x" xlink:href="#i-x"/></svg> Código incorreto</p>
+      </div>
+
+      <div class="liberado">
+        <span class="selo-liberado mono"><svg class="ico" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"/></svg> Acesso liberado</span>
+        <div class="linha" style="animation:none;border-bottom:0">
+          <span class="num"><svg class="ico" aria-hidden="true"><use href="#i-pena" xlink:href="#i-pena"/></svg></span>
+          <div>
+            <h3>Prova Final</h3>
+            <p class="nota">Avaliação oficial do curso</p>
+            <div class="acoes">
+              <a class="acao" href="https://docs.google.com/document/d/1Xp11g3uqe2Zb70ibRUHcteU03k0u0oJE/edit?usp=sharing&ouid=115425656146637835150&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Acessar prova</a>
+            </div>
+          </div>
+        </div>
+        <button class="retrancar" onclick="trancar(1)"><svg class="ico" aria-hidden="true"><use href="#i-cadeado" xlink:href="#i-cadeado"/></svg> Bloquear novamente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ PARTE III — ENCERRAMENTO ═════════════ -->
+  <section class="parte">
+    <div class="parte-cab">
+      <span class="idx mono">Parte III</span>
+      <h2>Encerramento</h2>
+      <span class="estado mono" id="estado-2">Bloqueado</span>
+    </div>
+
+    <div class="selo" id="selo-2">
+      <div class="trancado">
+        <span class="chave"><svg class="ico" aria-hidden="true"><use href="#i-selo" xlink:href="#i-selo"/></svg></span>
+        <h3>Segundo bloqueio</h3>
+        <p class="lead">Materiais de conclusão do curso. Informe o segundo código para liberar.</p>
+
+        <div class="previa mono">
+          <span><svg class="ico" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Áudio Final</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-doc" xlink:href="#i-doc"/></svg> Apostila Completa</span>
+        </div>
+
+        <form class="form" onsubmit="return abrir(event,2)">
+          <div class="campo">
+            <input type="password" id="senha-2" placeholder="Código" maxlength="24"
+                   inputmode="numeric" autocomplete="off" aria-label="Senha do segundo bloqueio">
+            <button type="button" class="olho" onclick="alternar(2)" aria-label="Mostrar senha"><svg class="ico" aria-hidden="true"><use id="olho-2" href="#i-olho" xlink:href="#i-olho"/></svg></button>
+          </div>
+          <button type="submit" class="acao solida dourado"><svg class="ico glifo" aria-hidden="true"><use href="#i-destrancar" xlink:href="#i-destrancar"/></svg> Liberar</button>
+        </form>
+
+        <p class="aviso" id="aviso-2"><svg class="ico" aria-hidden="true"><use href="#i-x" xlink:href="#i-x"/></svg> Código incorreto</p>
+      </div>
+
+      <div class="liberado">
+        <span class="selo-liberado mono"><svg class="ico" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"/></svg> Acesso liberado</span>
+
+        <div class="linha" style="animation:none">
+          <span class="num"><svg class="ico" aria-hidden="true"><use href="#i-selo" xlink:href="#i-selo"/></svg></span>
+          <div>
+            <h3>Mensagem Final</h3>
+            <p class="nota">Áudio de encerramento</p>
+            <div class="acoes">
+              <a class="acao dourado" href="https://drive.google.com/file/d/146YIoR-S7ixarIM-eH_cWqPve8O_gy1I/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-audio" xlink:href="#i-audio"/></svg> Ouvir áudio</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="linha" style="animation:none;border-bottom:0">
+          <span class="num"><svg class="ico" aria-hidden="true"><use href="#i-selo" xlink:href="#i-selo"/></svg></span>
+          <div>
+            <h3>Apostila Completa</h3>
+            <p class="nota">Todo o material em um arquivo</p>
+            <div class="acoes">
+              <a class="acao dourado" href="https://drive.google.com/file/d/14jFGxvEPDkzsrjYfBJRL2oHSCnEGul4j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="ico glifo" aria-hidden="true"><use href="#i-baixar" xlink:href="#i-baixar"/></svg> Baixar apostila</a>
+            </div>
+          </div>
+        </div>
+
+        <button class="retrancar" onclick="trancar(2)"><svg class="ico" aria-hidden="true"><use href="#i-cadeado" xlink:href="#i-cadeado"/></svg> Bloquear novamente</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape mono">
+  <div class="faixa">
+    <span class="sigla serif">Obreiro Aprovado</span>
+    <span>Uso exclusivo dos alunos · não compartilhe os códigos</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CÓDIGOS DOS BLOQUEIOS
+   1 → Prova Final
+   2 → Áudio Final + Apostila Completa
+   ═══════════════════════════════════════════ */
+var CODIGOS = {
+  1: '3387',   // DEUS  no teclado numérico
+  2: '53787'   // JESUS no teclado numérico
+};
+
+var CHAVE = { 1:'oa_p1', 2:'oa_p2' };
+
+function guardar(n,v){ try{ v ? localStorage.setItem(CHAVE[n],'1') : localStorage.removeItem(CHAVE[n]); }catch(e){} }
+function guardado(n){ try{ return localStorage.getItem(CHAVE[n])==='1'; }catch(e){ return false; } }
+
+function abrir(ev,n){
+  if(ev) ev.preventDefault();
+  var campo = document.getElementById('senha-'+n);
+  var aviso = document.getElementById('aviso-'+n);
+
+  if((campo.value||'').trim() === CODIGOS[n]){
+    aviso.classList.remove('mostra');
+    campo.value='';
+    liberar(n,true);
+    guardar(n,true);
+  }else{
+    campo.classList.remove('tremer');
+    void campo.offsetWidth;
+    campo.classList.add('tremer');
+    aviso.classList.add('mostra');
+    campo.value='';
+    campo.focus();
+    setTimeout(function(){ campo.classList.remove('tremer'); },440);
+  }
+  return false;
+}
+
+function liberar(n,rolar){
+  var selo = document.getElementById('selo-'+n);
+  selo.classList.add('aberto');
+  var est = document.getElementById('estado-'+n);
+  est.textContent = 'Liberado';
+  est.classList.add('on');
+  medidor();
+  if(rolar) setTimeout(function(){ selo.scrollIntoView({behavior:'smooth',block:'center'}); },140);
+}
+
+function trancar(n){
+  document.getElementById('selo-'+n).classList.remove('aberto');
+  var est = document.getElementById('estado-'+n);
+  est.textContent = 'Bloqueado';
+  est.classList.remove('on');
+  guardar(n,false);
+  medidor();
+}
+
+function alternar(n){
+  var campo = document.getElementById('senha-'+n);
+  var icone = document.getElementById('olho-'+n);
+  var oculto = campo.type === 'password';
+  campo.type = oculto ? 'text' : 'password';
+  var ref = oculto ? '#i-olho-off' : '#i-olho';
+  icone.setAttribute('href', ref);
+  icone.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href', ref);
+  campo.focus();
+}
+
+function medidor(){
+  var e = 1;
+  if(document.getElementById('selo-1').classList.contains('aberto')) e = 2;
+  if(document.getElementById('selo-2').classList.contains('aberto')) e = 3;
+  document.getElementById('barra-etapa').style.width = (e/3*100)+'%';
+  document.getElementById('rotulo-etapa').textContent =
+    e === 3 ? 'Curso completo' : 'Etapa 0'+e+' / 03';
+}
+
+(function(){
+  [1,2].forEach(function(n){ if(guardado(n)) liberar(n,false); });
+  medidor();
+})();
+</script>
 </body>
 </html>
