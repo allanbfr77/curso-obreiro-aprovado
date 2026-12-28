@@ -96,7 +96,27 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .barra h2{flex:1 1 100%;font-size:.9375rem}
 .barra .btn{flex:1 1 auto;padding-inline:.6rem}
 #leitor-quadro{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.75rem;background:#000}
-#leitor-quadro audio{display:block;width:100%;max-width:560px;margin:20vh auto 0}
+/* player de áudio: painel compacto, ancorado embaixo no celular */
+dialog.som{height:fit-content;max-height:100%;width:min(560px,100% - 2rem)}
+dialog.som #leitor-quadro{flex:none;background:var(--topo);padding:1.25rem 1.25rem 1.5rem}
+@media (max-width:599px),(max-height:500px){
+  dialog.som{width:100%;height:fit-content;margin:auto 0 0;border-top:1px solid var(--fio-2);border-radius:14px 14px 0 0}
+}
+.tocador input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;background:transparent;cursor:pointer}
+.tocador input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ouro) var(--p,0%),var(--fio-2) var(--p,0%))}
+.tocador input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--ouro-claro);border:0}
+.tocador input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--fio-2)}
+.tocador input[type=range]::-moz-range-progress{height:4px;background:var(--ouro)}
+.tocador input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ouro-claro)}
+.tempos{display:flex;justify-content:space-between;color:var(--suave);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.comandos{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:1rem;margin-top:.75rem}
+.comandos button{min-width:48px;min-height:48px;border:0;border-radius:50%;background:none;color:var(--texto);font-family:inherit;font-size:.875rem;font-weight:600;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.comandos button:hover{color:var(--ouro-claro)}
+.comandos .tocar{width:64px;height:64px;background:var(--ouro);color:var(--topo)}
+.comandos .tocar:hover{background:var(--ouro-claro);color:var(--topo)}
+.comandos .tocar .ico{width:1.5rem;height:1.5rem;fill:currentColor;stroke:none}
+.comandos .vel{grid-column:5;justify-self:end;font-variant-numeric:tabular-nums}
+.comandos .volta{grid-column:2}
 .pagina{position:relative;width:100%;max-width:880px;margin:0 auto .75rem;background:#fff}
 .pagina canvas{display:block;width:100%;height:100%}
 .recado{text-align:center;color:var(--suave);padding:2rem 1rem}
@@ -141,6 +161,8 @@ footer{text-align:center}
   <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </svg>
 
@@ -186,7 +208,7 @@ footer{text-align:center}
 
 <dialog id="leitor" aria-labelledby="leitor-titulo">
   <div class="barra">
-    <h2 id="leitor-titulo"></h2>
+    <h2 id="leitor-titulo" tabindex="-1" autofocus></h2>
     <a class="btn ouro" id="leitor-baixar" href="#"><svg class="ico" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar</a>
     <button class="btn" type="button" id="leitor-fechar">Fechar</button>
   </div>
@@ -309,6 +331,7 @@ async function abrirLeitor(nome,f){
   var minha=++vez;
   $('leitor-titulo').textContent=nome;
   prepararDownload($('leitor-baixar'), f);
+  leitor.classList.toggle('som', f.tipo==='audio/mp4');
   recado('Carregando…');
   leitor.showModal();
   quadro.scrollTop=0;
@@ -317,15 +340,58 @@ async function abrirLeitor(nome,f){
     var url=await obter(f);
     if(minha!==vez) return;
     if(f.tipo==='audio/mp4'){
-      var som=el('audio'); som.controls=true; som.preload='metadata'; som.src=url;
-      quadro.replaceChildren(som);
-      som.play().catch(function(){});
+      quadro.replaceChildren(tocador(url));
     }else{
       await mostrarPdf(url,minha);
     }
   }catch(e){
     if(minha===vez) recado('Não foi possível abrir aqui. Use o botão Baixar.');
   }
+}
+
+function relogio(s){
+  if(!isFinite(s)) return '--:--';
+  s=Math.floor(s);
+  var h=Math.floor(s/3600), m=Math.floor(s%3600/60), d=function(n){ return String(n).padStart(2,'0'); };
+  return (h ? h+':'+d(m) : m)+':'+d(s%60);
+}
+
+function tocador(url){
+  var caixa=el('div','tocador'), som=el('audio'), barra=el('input'), tempos=el('div','tempos'),
+      agora=el('span','','0:00'), total=el('span','','--:--'), cmd=el('div','comandos'),
+      volta=el('button','volta','−15s'), tocar=el('button','tocar'), avanca=el('button','','+15s'), vel=el('button','vel','1×');
+  som.preload='metadata'; som.src=url;
+  barra.type='range'; barra.min=0; barra.max=1000; barra.value=0; barra.setAttribute('aria-label','Posição do áudio');
+  [volta,tocar,avanca,vel].forEach(function(b){ b.type='button'; });
+  volta.setAttribute('aria-label','Voltar 15 segundos');
+  avanca.setAttribute('aria-label','Avançar 15 segundos');
+  function botao(){
+    tocar.replaceChildren(icone(som.paused?'play':'pausa'));
+    tocar.setAttribute('aria-label', som.paused?'Tocar':'Pausar');
+  }
+  function mostra(){
+    var p = som.duration ? som.currentTime/som.duration : 0;
+    barra.value=Math.round(p*1000); barra.style.setProperty('--p',(p*100)+'%');
+    barra.setAttribute('aria-valuetext',relogio(som.currentTime));
+    agora.textContent=relogio(som.currentTime); total.textContent=relogio(som.duration);
+  }
+  tocar.onclick=function(){ som.paused ? som.play().catch(function(){}) : som.pause(); };
+  volta.onclick=function(){ som.currentTime=Math.max(0,som.currentTime-15); };
+  avanca.onclick=function(){ som.currentTime=Math.min(som.duration||0,som.currentTime+15); };
+  vel.onclick=function(){
+    var v = som.playbackRate>=1.5 ? 1 : som.playbackRate+.25;
+    som.playbackRate=v; vel.textContent=String(v).replace('.',',')+'×';
+  };
+  vel.setAttribute('aria-label','Velocidade de reprodução');
+  barra.oninput=function(){ if(som.duration){ som.currentTime=barra.value/1000*som.duration; mostra(); } };
+  som.onplay=som.onpause=botao;
+  som.ontimeupdate=som.onloadedmetadata=mostra;
+  som.onerror=function(){ recado('Não foi possível tocar aqui. Use o botão Baixar.'); };
+  botao();
+  tempos.append(agora,total); cmd.append(volta,tocar,avanca,vel); caixa.append(som,barra,tempos,cmd);
+  limpar=function(){ som.onerror=null; som.pause(); som.removeAttribute('src'); som.load(); };
+  som.play().catch(function(){});
+  return caixa;
 }
 
 /* desenha só as páginas próximas da tela (celulares têm pouca memória para canvas) */
