@@ -33,13 +33,14 @@ header span{font-size:.8125rem;font-weight:500;color:var(--suave);text-align:rig
 .abertura{background:radial-gradient(ellipse at 80% 0,rgba(230,178,62,.13),transparent 60%),var(--topo);border-bottom:1px solid var(--fio);padding-block:clamp(2.5rem,8vw,5.5rem);min-height:calc(100vh - 12rem);display:flex;align-items:center}
 .abertura .miolo{display:grid;gap:2.5rem}
 h1{font-size:clamp(1.85rem,6vw,3rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
-.abertura p{margin:1rem 0 1.75rem;max-width:46ch;color:var(--suave)}
+.abertura p{margin:1rem 0 0;max-width:46ch;color:var(--suave)}
 .passos{list-style:none;counter-reset:passo;border-top:1px solid var(--fio-2)}
 .passos li{counter-increment:passo;display:grid;grid-template-columns:2.25rem 1fr;gap:0 .75rem;padding-block:1.25rem;border-bottom:1px solid var(--fio)}
 .passos li::before{content:counter(passo);grid-row:span 2;color:var(--ouro);font-weight:600;font-variant-numeric:tabular-nums}
 .passos h2{font-size:1.0625rem}
 .passos li p{margin:.3rem 0 0;font-size:.9375rem;max-width:56ch}
-@media (min-width:900px){.abertura .miolo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4rem;align-items:center}}
+.entrar{justify-self:stretch}
+@media (min-width:900px){.abertura .miolo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4rem;align-items:center}.abertura .miolo>div{grid-row:1/span 2}.entrar{grid-column:2;justify-self:start}}
 header nav a{color:var(--suave);font-size:.875rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header nav a:hover{color:var(--ouro-claro)}
 [hidden]{display:none!important}
@@ -141,14 +142,14 @@ body:has(dialog[open]){overflow:hidden}
   <div>
     <h1>Bem-vindo ao Obreiro Aprovado</h1>
     <p>Formação ministerial da Igreja Nova Vida de Botafogo. Antes de começar, veja como o curso funciona.</p>
-    <a class="btn ouro" href="#aulas">Entrar nas aulas</a>
     <noscript><p>Ative o JavaScript para acessar o curso.</p></noscript>
   </div>
   <ol class="passos">
     <li><h2>Estude as aulas</h2><p>São oito aulas, cada uma com apostila e áudio. Leia e ouça aqui no site ou baixe para o celular ou computador.</p></li>
-    <li><h2>Faça a prova final</h2><p>Ao concluir as aulas, informe o primeiro código recebido para liberar a avaliação.</p></li>
-    <li><h2>Conclua o curso</h2><p>Com o segundo código, você libera a mensagem final e a apostila completa. Não compartilhe os códigos.</p></li>
+    <li><h2>Faça a prova final</h2><p>O primeiro código só é entregue após a conclusão das oito aulas. Procure o responsável pelo curso para recebê-lo.</p></li>
+    <li><h2>Conclua o curso</h2><p>O segundo código só é entregue após a prova final. Procure o responsável para receber e liberar a mensagem final e a apostila completa. Não compartilhe os códigos.</p></li>
   </ol>
+  <a class="btn ouro entrar" href="#aulas">Entrar nas aulas</a>
 </div></div>
 
 <main class="miolo" id="curso" hidden>
@@ -201,9 +202,9 @@ var BLOCOS = {
 };
 
 var ETAPAS = {
-  1: { titulo:'Primeiro bloqueio', texto:'Informe o código recebido para liberar a avaliação.',
+  1: { titulo:'Primeiro bloqueio', texto:'Após as oito aulas, peça o código ao responsável.',
        itens:function(l){ return [['Prova Final','doc',l.prova,'gdoc']]; } },
-  2: { titulo:'Segundo bloqueio', texto:'Informe o segundo código para liberar o material final.',
+  2: { titulo:'Segundo bloqueio', texto:'Após a prova final, peça o código ao responsável.',
        itens:function(l){ return [['Mensagem final','audio',l.audio],['Apostila completa','doc',l.apostila]]; } }
 };
 
