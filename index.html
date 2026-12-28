@@ -18,12 +18,12 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#4a4034 var(--fundo)}
+html{font-size:106.25%;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#4a4034 var(--fundo)}
 body{background:var(--fundo);color:var(--texto);font:400 1rem/1.6 Montserrat,system-ui,sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;caret-color:var(--ouro)}
 ::selection{background:var(--ouro);color:var(--topo)}
 h1,h2,h3{text-wrap:balance}
 .ico{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.miolo{width:100%;max-width:900px;margin-inline:auto;padding-left:max(var(--lado),env(safe-area-inset-left));padding-right:max(var(--lado),env(safe-area-inset-right))}
+.miolo{width:100%;max-width:1280px;margin-inline:auto;padding-left:max(var(--lado),env(safe-area-inset-left));padding-right:max(var(--lado),env(safe-area-inset-right))}
 
 header{background:var(--topo);border-bottom:1px solid var(--fio);padding-top:env(safe-area-inset-top)}
 header .miolo{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -34,7 +34,7 @@ header span{font-size:.8125rem;font-weight:500;color:var(--suave);text-align:rig
 h1{font-size:clamp(1.85rem,7vw,3rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
 .abertura p{margin:.9rem 0 1.75rem;max-width:52ch;color:var(--suave)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.5rem 1.1rem;border-radius:var(--raio);border:1px solid var(--fio-2);background:transparent;color:var(--texto);font-family:inherit;font-size:.8125rem;font-weight:600;line-height:1.3;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.5rem 1.1rem;border-radius:var(--raio);border:1px solid var(--fio-2);background:transparent;color:var(--texto);font-family:inherit;font-size:.875rem;font-weight:600;line-height:1.3;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,color .2s}
 .btn:hover{border-color:var(--ouro);color:var(--ouro-claro)}
 .btn.ouro{background:var(--ouro);border-color:var(--ouro);color:var(--topo)}
 .btn.ouro:hover{background:var(--ouro-claro);border-color:var(--ouro-claro);color:var(--topo)}
@@ -62,8 +62,8 @@ h2{font-size:clamp(1.25rem,4.5vw,1.5rem);font-weight:600;letter-spacing:-.015em;
 .materiais li+li{border-top:1px solid var(--fio)}
 .materiais li>.ico{color:var(--suave)}
 .nome{flex:1;min-width:0;line-height:1.35}
-.nome b{display:block;font-size:.875rem;font-weight:500}
-.nome span{display:block;font-size:.75rem;color:var(--suave)}
+.nome b{display:block;font-size:.9375rem;font-weight:500}
+.nome span{display:block;font-size:.8125rem;color:var(--suave)}
 .materiais .ler{min-width:4.75rem}
 
 .trava{padding-top:1.5rem}
@@ -80,7 +80,7 @@ form .btn{flex:1 0 auto;min-height:48px;padding-inline:1.75rem}
 .liberado .materiais{border-bottom:1px solid var(--fio)}
 .liberado .materiais li{padding-block:.75rem}
 
-footer{background:var(--topo);border-top:1px solid var(--fio);color:var(--suave);font-size:.75rem;padding-block:2rem calc(2rem + env(safe-area-inset-bottom))}
+footer{background:var(--topo);border-top:1px solid var(--fio);color:var(--suave);font-size:.8125rem;padding-block:2rem calc(2rem + env(safe-area-inset-bottom))}
 
 dialog{width:min(960px,100% - 2rem);height:min(860px,100% - 2rem);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--fio-2);border-radius:10px;background:var(--topo);color:var(--texto);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -94,6 +94,19 @@ dialog iframe{flex:1;width:100%;min-height:0;border:0;background:#000}
   dialog{width:100%;height:100%;height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 }
 body:has(dialog[open]){overflow:hidden}
+/* ── desktop: aproveita a largura ── */
+@media (min-width:900px){
+  html{font-size:112.5%}
+  header img{width:148px}
+  .finais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem;align-items:start}
+  #lista-aulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
+  #lista-aulas .aula{grid-template-columns:minmax(0,1fr);align-content:start}
+  #lista-aulas .aula:first-child{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  #lista-aulas .aula:not(:first-child) .aula-nome{padding-top:0}
+}
+@media (min-width:1200px){
+  #lista-aulas{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.75rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -126,6 +139,7 @@ body:has(dialog[open]){overflow:hidden}
     <noscript><p>Ative o JavaScript para ver as aulas.</p></noscript>
   </section>
 
+  <div class="finais">
   <section>
     <div class="cab"><h2>Prova final</h2><span class="estado" id="estado-1">Bloqueado</span></div>
     <div class="trava" id="trava-1"></div>
@@ -135,6 +149,7 @@ body:has(dialog[open]){overflow:hidden}
     <div class="cab"><h2>Encerramento</h2><span class="estado" id="estado-2">Bloqueado</span></div>
     <div class="trava" id="trava-2"></div>
   </section>
+  </div>
 </main>
 
 <footer><div class="miolo">Igreja Nova Vida de Botafogo · Uso exclusivo dos alunos · não compartilhe os códigos</div></footer>
