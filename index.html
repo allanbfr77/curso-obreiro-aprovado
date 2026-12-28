@@ -139,9 +139,12 @@ footer{text-align:center}
 .aviso-aula{display:flex;align-items:center;gap:.5rem;color:var(--suave);font-size:.875rem;padding-block:.6rem}
 .aula.fechada h3{color:var(--suave)}
 .regra{color:var(--suave);font-size:.875rem;padding-top:1rem}
-.elo{background:none;border:0;padding:0;min-height:44px;color:var(--ouro);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#form-resp{margin-top:.5rem}
-#aviso-resp{margin-top:.5rem}
+footer{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#resp{width:min(420px,100% - 2rem);height:fit-content;max-height:calc(100% - 2rem);margin:auto;padding:1.5rem;border:1px solid var(--fio-2);border-radius:10px;overflow:auto}
+#resp h2{font-size:1.0625rem}
+#resp p{color:var(--suave);font-size:.9375rem;margin:.35rem 0 1rem}
+#resp .aviso{color:#FF9B85;margin:.75rem 0 0}
+#resp .fechar{margin-top:.75rem;width:100%}
 
 /* ── desktop: aproveita a largura ── */
 @media (min-width:900px){
@@ -199,15 +202,7 @@ footer{text-align:center}
 <main class="miolo" id="curso" hidden>
   <section>
     <div class="cab"><h2>Aulas do curso</h2><span class="estado">Acesso livre</span></div>
-    <div class="regra" id="regra">
-      Cada aula abre quando você ouvir 90% do áudio da anterior.
-      <button type="button" class="elo" id="abrir-resp" aria-expanded="false">Tenho o código do responsável</button>
-      <form id="form-resp" hidden>
-        <div class="campo"><input type="password" id="codigo-resp" placeholder="Código" inputmode="numeric" autocomplete="off" maxlength="24" aria-label="Código do responsável"></div>
-        <button type="submit" class="btn ouro">Liberar aulas</button>
-      </form>
-      <p class="aviso" id="aviso-resp" role="alert"></p>
-    </div>
+    <p class="regra" id="regra">Cada aula abre quando você ouvir 90% do áudio da anterior.</p>
     <div id="lista-aulas"></div>
   </section>
 
@@ -225,6 +220,18 @@ footer{text-align:center}
 </main>
 
 <footer><div class="miolo">Igreja Nova Vida de Botafogo · Uso exclusivo dos alunos · não compartilhe os códigos</div></footer>
+
+<dialog id="resp" aria-labelledby="resp-titulo">
+  <h2 id="resp-titulo">Acesso do responsável</h2>
+  <p id="resp-texto"></p>
+  <form id="form-resp">
+    <div class="campo"><input type="password" id="codigo-resp" placeholder="Código" inputmode="numeric" autocomplete="off" maxlength="24" aria-label="Código do responsável"></div>
+    <button type="submit" class="btn ouro">Liberar aulas</button>
+  </form>
+  <p class="aviso" id="aviso-resp" role="alert"></p>
+  <button type="button" class="btn fechar" id="resp-sair" hidden>Desativar neste aparelho</button>
+  <button type="button" class="btn fechar" id="resp-fechar">Fechar</button>
+</dialog>
 
 <dialog id="leitor" aria-labelledby="leitor-titulo">
   <div class="barra">
@@ -377,18 +384,29 @@ function desenharAulas(){
   $('regra').hidden=responsavel;
 }
 
-$('abrir-resp').onclick=function(){
-  var f=$('form-resp'); f.hidden=!f.hidden;
-  this.setAttribute('aria-expanded', String(!f.hidden));
-  if(!f.hidden) $('codigo-resp').focus();
-};
+/* acesso escondido: 5 toques seguidos no rodapé */
+var toques=0, ultimoToque=0;
+document.querySelector('footer').addEventListener('click',function(){
+  var agora=Date.now();
+  toques = agora-ultimoToque<800 ? toques+1 : 1;
+  ultimoToque=agora;
+  if(toques<5 || !$('resp').showModal) return;
+  toques=0;
+  $('resp-texto').textContent = responsavel ? 'As aulas estão liberadas neste aparelho.' : 'Informe o código para liberar todas as aulas.';
+  $('form-resp').hidden=responsavel; $('resp-sair').hidden=!responsavel;
+  $('codigo-resp').value=''; $('aviso-resp').textContent='';
+  $('resp').showModal();
+});
+$('resp-fechar').onclick=function(){ $('resp').close(); };
+$('resp-sair').onclick=function(){ guardar(3,null); responsavel=false; desenharAulas(); $('resp').close(); };
 $('form-resp').onsubmit=async function(ev){
   ev.preventDefault();
   var codigo=$('codigo-resp').value.trim(), aviso=$('aviso-resp');
   aviso.textContent='';
   try{ await Cripto.decifrar(codigo,BLOCOS[3]); }
   catch(e){ aviso.textContent = codigoErrado(e) ? 'Código incorreto' : 'Não foi possível verificar. Recarregue a página.'; return; }
-  guardar(3,codigo); responsavel=true; desenharAulas();
+  guardar(3,codigo); responsavel=true; desenharAulas(); $('resp').close();
+  location.hash='aulas';
 };
 desenharAulas();
 (async function(){
