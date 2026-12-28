@@ -34,12 +34,10 @@ header span{font-size:.8125rem;font-weight:500;color:var(--suave);text-align:rig
 .abertura .miolo{display:grid;gap:2.5rem}
 h1{font-size:clamp(1.85rem,6vw,3rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
 .abertura p{margin:1rem 0 0;max-width:46ch;color:var(--suave)}
-.passos{list-style:none;counter-reset:passo;border-top:1px solid var(--fio-2)}
-.passos li{counter-increment:passo;display:grid;grid-template-columns:2.25rem 1fr;gap:0 .75rem;padding-block:1.25rem;border-bottom:1px solid var(--fio)}
-.passos li::before{content:counter(passo);grid-row:span 3;align-self:start;color:var(--ouro);font-weight:600;font-variant-numeric:tabular-nums}
-.passos h2{grid-column:2;font-size:1.0625rem}
-.passos strong{color:var(--texto);font-weight:600}
-.passos li p{grid-column:2;margin:.3rem 0 0;font-size:.9375rem;max-width:56ch}
+.passos{list-style:none;border-top:1px solid var(--fio-2)}
+.passos li{padding-block:1.25rem;border-bottom:1px solid var(--fio)}
+.passos h2{font-size:1.0625rem}
+.passos li p{margin:.3rem 0 0;font-size:.9375rem;max-width:56ch}
 .entrar{justify-self:stretch}
 @media (min-width:900px){.abertura .miolo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4rem;align-items:center}.abertura .miolo>div{grid-row:1/span 2}.entrar{grid-column:2;justify-self:start}}
 header nav a{color:var(--suave);font-size:.875rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -198,11 +196,12 @@ footer{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webk
     <p>Formação ministerial da Igreja Nova Vida de Botafogo. Antes de começar, veja como o curso funciona.</p>
     <noscript><p>Ative o JavaScript para acessar o curso.</p></noscript>
   </div>
-  <ol class="passos">
-    <li><h2>Estude as aulas</h2><p>O curso possui oito aulas, cada uma com apostila e áudio. A próxima aula será liberada após a reprodução de, no mínimo, 90% dos áudios da aula anterior.</p><p>O download de cada áudio estará disponível após sua conclusão. Você também pode ler a apostila enquanto ouve o áudio.</p></li>
-    <li><h2>Realize a prova final</h2><p>A prova será liberada automaticamente após a conclusão das oito aulas.</p><p>A prova deverá ser realizada de forma manuscrita. As respostas poderão ser registradas em uma folha avulsa.</p></li>
-    <li><h2>Conclua o curso</h2><p>Após realizar a prova, solicite ao responsável o código de acesso para liberar a mensagem final e a apostila completa.</p><p><strong>Importante</strong><br>O código de acesso é pessoal e não deve ser compartilhado.</p></li>
-  </ol>
+  <ul class="passos">
+    <li><h2>Estude as aulas</h2><p>O curso possui oito aulas, cada uma acompanhada de apostila e áudio. A próxima aula será liberada após a reprodução de, no mínimo, 90% do áudio da aula anterior.</p><p>O download de cada áudio estará disponível após sua conclusão. Você também poderá ler a apostila enquanto ouve o áudio.</p></li>
+    <li><h2>Realize a prova final</h2><p>A prova será liberada automaticamente após a conclusão das oito aulas.</p><p>A prova deverá ser realizada de forma manuscrita, e as respostas poderão ser registradas em uma folha avulsa.</p></li>
+    <li><h2>Conclua o curso</h2><p>Após realizar a prova, solicite ao responsável o código de acesso para liberar a mensagem final e a apostila completa.</p></li>
+    <li><h2>Importante</h2><p>O código de acesso é pessoal e não deve ser compartilhado.</p></li>
+  </ul>
   <a class="btn ouro entrar" href="#aulas">Acessar as aulas</a>
 </div></div>
 
