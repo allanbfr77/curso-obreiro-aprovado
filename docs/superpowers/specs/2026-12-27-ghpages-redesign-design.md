@@ -29,6 +29,10 @@ Substitui o uso de links do Drive. Aulas em `arquivos/`; prova, mensagem final e
 
 Para trocar um código ou arquivo bloqueado: ajustar `links-privados.json` e os originais em `privado/1/` e `privado/2/` (fora do git), rodar `node ferramentas/cifrar.mjs` e colar os blocos no `index.html`.
 
+## Prova e encerramento
+
+A prova final abre com as oito aulas concluídas (arquivo sem cifra, `arquivos/prova-final.pdf`). Só o encerramento continua cifrado com código.
+
 ## Aulas em sequência
 
 Cada aula abre quando todos os áudios das anteriores tiverem 90% realmente tocados (`ferramentas/progresso.js`); o download de cada áudio abre junto com a conclusão dele. O código do responsável (chave `3` de `links-privados.json`) libera tudo. O progresso fica no aparelho; não é controle à prova de fraude.

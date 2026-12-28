@@ -85,7 +85,8 @@ form{display:flex;flex-wrap:wrap;gap:.6rem;max-width:460px}
 form .btn{flex:1 0 auto;min-height:48px;padding-inline:1.75rem}
 .aviso{color:#FF9B85;font-size:.875rem;font-weight:500;margin-top:.75rem}
 .liberado>.btn{margin-top:1rem}
-.liberado .materiais{border-bottom:1px solid var(--fio)}
+.liberado .materiais,.liberado-prova{border-bottom:1px solid var(--fio)}
+.trava .conta{color:var(--texto);font-weight:600;font-variant-numeric:tabular-nums;min-height:0}
 .liberado .materiais li{padding-block:.75rem}
 
 footer{background:var(--topo);border-top:1px solid var(--fio);color:var(--suave);font-size:.8125rem;padding-block:2rem calc(2rem + env(safe-area-inset-bottom))}
@@ -194,8 +195,8 @@ footer{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webk
   </div>
   <ol class="passos">
     <li><h2>Estude as aulas</h2><p>O curso é composto por oito aulas, cada uma acompanhada de apostila e áudio. O acesso à aula seguinte será liberado após a reprodução de, no mínimo, 90% do áudio da aula anterior. O download do áudio também estará disponível nesse momento.</p></li>
-    <li><h2>Realize a prova final</h2><p>O primeiro código de acesso será disponibilizado após a conclusão das oito aulas. Para recebê-lo, entre em contato com o responsável pelo curso.</p><p>A prova deverá ser realizada de forma manuscrita. As respostas poderão ser registradas em uma folha avulsa.</p></li>
-    <li><h2>Conclua o curso</h2><p>O segundo código de acesso será disponibilizado após a realização da prova final. Entre em contato com o responsável pelo curso para recebê-lo e obter a liberação da mensagem de encerramento e da apostila completa.</p><p><strong>Importante:</strong> os códigos de acesso são pessoais e não devem ser compartilhados.</p></li>
+    <li><h2>Realize a prova final</h2><p>A prova final será liberada automaticamente após a conclusão das oito aulas, com a reprodução de, no mínimo, 90% de cada áudio.</p><p>A prova deverá ser realizada de forma manuscrita. As respostas poderão ser registradas em uma folha avulsa.</p></li>
+    <li><h2>Conclua o curso</h2><p>O código de acesso será disponibilizado após a realização da prova final. Entre em contato com o responsável pelo curso para recebê-lo e obter a liberação da mensagem de encerramento e da apostila completa.</p><p><strong>Importante:</strong> o código de acesso é pessoal e não deve ser compartilhado.</p></li>
   </ol>
   <a class="btn ouro entrar" href="#aulas">Acessar as aulas</a>
 </div></div>
@@ -220,7 +221,7 @@ footer{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webk
   </div>
 </main>
 
-<footer><div class="miolo">Igreja Nova Vida de Botafogo · Uso exclusivo dos alunos · não compartilhe os códigos</div></footer>
+<footer><div class="miolo">Igreja Nova Vida de Botafogo · Uso exclusivo dos alunos · não compartilhe o código</div></footer>
 
 <dialog id="resp" aria-labelledby="resp-titulo">
   <h2 id="resp-titulo">Acesso do responsável</h2>
@@ -251,9 +252,8 @@ var AULAS = [['1-2','Introdução e Fundamentos',2],['3','Aula 3',1],['4','Aula 
 
 /* Verificadores dos códigos (ver ferramentas/cifrar.mjs). */
 var BLOCOS = {
-  1: 'zd41oypuVzlIhgaTTO05mqpNjjib1sY6Bot9D8TbUFbFYTcOZuJZp4Vx5bGtXDMaSN6LiLLpkw==',
-  2: '1FuZbaQdRSO7sSI5enbO6lximkH4pyYmdmPk5NiHodv3pTSK+4J7VgwePouFNB0gu13OGQwheg==',
-  3: 'W75l4joRcxgHHEux6m2A/pYDNd8NuUz/v4uK7osXhZyppYAOimjQgIHV5EstkTabOMHnWs5juQ=='
+  2: 'm0MO1XpljrutJjhtZ8smPfIP1TXYhK2Q/BFwOs3uHKcbFfHX0KttK18OA9ss8cY8s7hoS/0Ytg==',
+  3: 'CroYkTd+FgxYlCwvquN4oELo0SiDeKevOBwGJFXsLcUE+V6B5BmblohkHmhuQYN//5EtXrXt8A=='
 };
 
 function arquivo(nome, ext, salvarComo){
@@ -266,9 +266,7 @@ function trancado(nome, ext, salvarComo, codigo){
 }
 
 var ETAPAS = {
-  1: { titulo:'Primeiro bloqueio', texto:'Após as oito aulas, peça o código ao responsável.',
-       itens:function(c){ return [['Prova Final','doc',trancado('prova-final','pdf','Prova final',c)]]; } },
-  2: { titulo:'Segundo bloqueio', texto:'Após a prova final, peça o código ao responsável.',
+  2: { titulo:'Encerramento', texto:'Após a prova final, peça o código ao responsável.',
        itens:function(c){ return [['Mensagem final','audio',trancado('mensagem-final','m4a','Mensagem final',c)],
                                   ['Apostila completa','doc',trancado('apostila-completa','pdf','Apostila completa',c)]]; } }
 };
@@ -357,6 +355,22 @@ function audiosDa(a){
   return lista;
 }
 
+/* a prova abre sozinha com as oito aulas concluídas */
+function desenharProva(liberada){
+  estado(1,liberada);
+  if(liberada){
+    $('trava-1').replaceChildren(materiais([['Prova Final','doc',arquivo('prova-final','pdf','Prova final')]]));
+    $('trava-1').firstChild.classList.add('liberado-prova');
+    return;
+  }
+  var feitas=AULAS.reduce(function(s,a){
+    var ok=audiosDa(a).every(function(c){ return ouvido(c).feito; });
+    return s + (ok ? (a[0]==='1-2' ? 2 : 1) : 0);
+  },0);
+  $('trava-1').replaceChildren(el('p','','A prova abre quando você concluir as oito aulas, ouvindo no mínimo 90% de cada áudio.'),
+                               el('p','conta',feitas+' de 8 aulas concluídas'));
+}
+
 function desenharAulas(){
   var aberta=true;
   $('lista-aulas').replaceChildren.apply($('lista-aulas'), AULAS.map(function(a){
@@ -383,6 +397,7 @@ function desenharAulas(){
     return bloco;
   }));
   $('regra').hidden=responsavel;
+  desenharProva(aberta || responsavel);
 }
 
 /* acesso escondido: 5 toques seguidos no rodapé */
@@ -592,7 +607,7 @@ function trancar(n){
   var form=el('form'), campo=el('div','campo'), input=el('input'), olho=el('button','olho'), ok=el('button','btn ouro','Liberar');
   var aviso=el('p','aviso'); aviso.setAttribute('role','alert');
   input.type='password'; input.placeholder='Código'; input.maxLength=24; input.inputMode='numeric'; input.autocomplete='off';
-  input.setAttribute('aria-label','Código do '+etapa.titulo.toLowerCase());
+  input.setAttribute('aria-label','Código do encerramento');
   olho.type='button'; olho.setAttribute('aria-label','Mostrar código'); olho.appendChild(icone('olho'));
   olho.onclick=function(){ input.type = input.type==='password' ? 'text' : 'password'; input.focus(); };
   form.onsubmit=async function(ev){
@@ -623,7 +638,7 @@ function liberar(n,codigo){
   $('trava-'+n).replaceChildren(caixa);
 }
 
-[1,2].forEach(async function(n){
+[2].forEach(async function(n){
   trancar(n);
   var codigo=guardado(n);
   if(!codigo) return;
