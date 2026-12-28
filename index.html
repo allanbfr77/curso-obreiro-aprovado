@@ -339,7 +339,7 @@ function materiais(itens,aula){
     };
     if(f.chave){
       var p=ouvido(f.chave);
-      texto.appendChild(el('small', p.feito?'ok':'', p.feito ? 'Concluído' : 'Ouvido '+Math.floor(p.parte*100)+'%'));
+      texto.appendChild(el('small', p.feito?'ok':'', p.feito ? 'Concluído' : Math.floor(p.parte*100)+'% concluído'));
     }
     if(baixavel(f)){
       prepararDownload(baixar, f);
