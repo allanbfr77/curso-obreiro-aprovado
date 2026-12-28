@@ -132,6 +132,17 @@ header .miolo:has(#voltar[hidden]){justify-content:center}
 header .miolo:has(#voltar[hidden]) nav{display:none}
 footer{text-align:center}
 
+/* ── aulas em sequência ── */
+.nome small{display:block;color:var(--suave);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.nome small.ok{color:#6FD08C}
+.materiais .btn:disabled{opacity:.45;cursor:not-allowed;color:var(--suave);background:none}
+.aviso-aula{display:flex;align-items:center;gap:.5rem;color:var(--suave);font-size:.875rem;padding-block:.6rem}
+.aula.fechada h3{color:var(--suave)}
+.regra{color:var(--suave);font-size:.875rem;padding-top:1rem}
+.elo{background:none;border:0;padding:0;min-height:44px;color:var(--ouro);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#form-resp{margin-top:.5rem}
+#aviso-resp{margin-top:.5rem}
+
 /* ── desktop: aproveita a largura ── */
 @media (min-width:900px){
   html{font-size:112.5%}
@@ -178,7 +189,7 @@ footer{text-align:center}
     <noscript><p>Ative o JavaScript para acessar o curso.</p></noscript>
   </div>
   <ol class="passos">
-    <li><h2>Estude as aulas</h2><p>São oito aulas, cada uma com apostila e áudio. Leia e ouça aqui no site ou baixe para o celular ou computador.</p></li>
+    <li><h2>Estude as aulas</h2><p>São oito aulas, cada uma com apostila e áudio. A próxima aula abre quando você ouvir 90% do áudio da anterior, e o download do áudio é liberado junto.</p></li>
     <li><h2>Faça a prova final</h2><p>O primeiro código só é entregue após a conclusão das oito aulas. Procure o responsável pelo curso para recebê-lo. A prova deve ser manuscrita; as respostas podem ser escritas em uma folha em branco à parte.</p></li>
     <li><h2>Conclua o curso</h2><p>O segundo código só é entregue após a prova final. Procure o responsável para receber e liberar a mensagem final e a apostila completa. Não compartilhe os códigos.</p></li>
   </ol>
@@ -188,6 +199,15 @@ footer{text-align:center}
 <main class="miolo" id="curso" hidden>
   <section>
     <div class="cab"><h2>Aulas do curso</h2><span class="estado">Acesso livre</span></div>
+    <div class="regra" id="regra">
+      Cada aula abre quando você ouvir 90% do áudio da anterior.
+      <button type="button" class="elo" id="abrir-resp" aria-expanded="false">Tenho o código do responsável</button>
+      <form id="form-resp" hidden>
+        <div class="campo"><input type="password" id="codigo-resp" placeholder="Código" inputmode="numeric" autocomplete="off" maxlength="24" aria-label="Código do responsável"></div>
+        <button type="submit" class="btn ouro">Liberar aulas</button>
+      </form>
+      <p class="aviso" id="aviso-resp" role="alert"></p>
+    </div>
     <div id="lista-aulas"></div>
   </section>
 
@@ -216,6 +236,7 @@ footer{text-align:center}
 </dialog>
 
 <script src="ferramentas/cripto.js"></script>
+<script src="ferramentas/progresso.js"></script>
 <script>
 /* [número, título, quantos áudios] · arquivos em arquivos/aula-N-*.pdf|m4a */
 var AULAS = [['1-2','Introdução e Fundamentos',2],['3','Aula 3',1],['4','Aula 4',1],['5','Aula 5',1],['6','Aula 6',1],['7','Aula 7',1],['8','Aula 8',1]];
@@ -223,7 +244,8 @@ var AULAS = [['1-2','Introdução e Fundamentos',2],['3','Aula 3',1],['4','Aula 
 /* Verificadores dos códigos (ver ferramentas/cifrar.mjs). */
 var BLOCOS = {
   1: 'zd41oypuVzlIhgaTTO05mqpNjjib1sY6Bot9D8TbUFbFYTcOZuJZp4Vx5bGtXDMaSN6LiLLpkw==',
-  2: '1FuZbaQdRSO7sSI5enbO6lximkH4pyYmdmPk5NiHodv3pTSK+4J7VgwePouFNB0gu13OGQwheg=='
+  2: '1FuZbaQdRSO7sSI5enbO6lximkH4pyYmdmPk5NiHodv3pTSK+4J7VgwePouFNB0gu13OGQwheg==',
+  3: 'W75l4joRcxgHHEux6m2A/pYDNd8NuUz/v4uK7osXhZyppYAOimjQgIHV5EstkTabOMHnWs5juQ=='
 };
 
 function arquivo(nome, ext, salvarComo){
@@ -287,29 +309,94 @@ function materiais(itens,aula){
     ler.type='button';
     ler.setAttribute('aria-label',acao+' '+completo);
     ler.onclick=function(){ abrirLeitor(completo, f); };
-    prepararDownload(baixar, f);
-    baixar.setAttribute('aria-label','Baixar '+completo);
-    baixar.title='Baixar';
-    baixar.appendChild(icone('baixar'));
+    if(f.chave){
+      var p=ouvido(f.chave);
+      texto.appendChild(el('small', p.feito?'ok':'', p.feito ? 'Concluído' : 'Ouvido '+Math.floor(p.parte*100)+'%'));
+    }
+    if(baixavel(f)){
+      prepararDownload(baixar, f);
+      baixar.setAttribute('aria-label','Baixar '+completo);
+      baixar.title='Baixar';
+      baixar.appendChild(icone('baixar'));
+    }else{
+      baixar=el('button','btn icone'); baixar.type='button'; baixar.disabled=true;
+      baixar.title='Ouça 90% para baixar';
+      baixar.setAttribute('aria-label','Download bloqueado: ouça 90% de '+completo);
+      baixar.appendChild(icone('cadeado'));
+    }
     li.append(icone(icon), texto, ler, baixar);
     ul.appendChild(li);
   });
   return ul;
 }
 
-AULAS.forEach(function(a){
-  var bloco=el('article','aula'), cab=el('div','aula-nome'), n=a[0];
-  var numero = n==='1-2' ? 'Aulas 1 e 2' : 'Aula '+n;
-  var itens=[['Apostila','doc',arquivo('aula-'+n+'-apostila','pdf',numero+' - apostila')]];
-  for(var k=1;k<=a[2];k++){
-    var varios=a[2]>1;
-    itens.push([varios?'Áudio '+k:'Áudio','audio',arquivo('aula-'+n+'-audio'+(varios?'-'+k:''),'m4a',numero+' - áudio'+(varios?' '+k:''))]);
-  }
-  cab.append(el('h3','',numero));
-  if(a[1]!==numero) cab.append(el('p','',a[1]));
-  bloco.append(cab, materiais(itens, numero));
-  $('lista-aulas').appendChild(bloco);
-});
+/* ── progresso: fica salvo neste aparelho ── */
+var memoria={};
+function ler(chave){
+  try{ var v=JSON.parse(localStorage.getItem('oa_a_'+chave)); if(v) return v; }catch(e){}
+  return memoria[chave] || {trechos:[],parte:0,pos:0,feito:false};
+}
+function salvar(chave,v){
+  memoria[chave]=v;
+  try{ localStorage.setItem('oa_a_'+chave, JSON.stringify(v)); }catch(e){}
+}
+function ouvido(chave){ return ler(chave); }
+var responsavel=false;   /* código do responsável libera tudo */
+function baixavel(f){ return !f.chave || responsavel || ouvido(f.chave).feito; }
+function audiosDa(a){
+  var lista=[];
+  for(var k=1;k<=a[2];k++) lista.push('aula-'+a[0]+'-audio'+(a[2]>1?'-'+k:''));
+  return lista;
+}
+
+function desenharAulas(){
+  var aberta=true;
+  $('lista-aulas').replaceChildren.apply($('lista-aulas'), AULAS.map(function(a){
+    var bloco=el('article','aula'), cab=el('div','aula-nome'), n=a[0];
+    var numero = n==='1-2' ? 'Aulas 1 e 2' : 'Aula '+n;
+    cab.append(el('h3','',numero));
+    if(a[1]!==numero) cab.append(el('p','',a[1]));
+    bloco.appendChild(cab);
+    if(aberta || responsavel){
+      var itens=[['Apostila','doc',arquivo('aula-'+n+'-apostila','pdf',numero+' - apostila')]];
+      audiosDa(a).forEach(function(chave,i){
+        var varios=a[2]>1, f=arquivo(chave,'m4a',numero+' - áudio'+(varios?' '+(i+1):''));
+        f.chave=chave;
+        itens.push([varios?'Áudio '+(i+1):'Áudio','audio',f]);
+      });
+      bloco.appendChild(materiais(itens, numero));
+    }else{
+      bloco.classList.add('fechada');
+      var aviso=el('p','aviso-aula');
+      aviso.append(icone('cadeado'),'Conclua a aula anterior para abrir');
+      bloco.appendChild(aviso);
+    }
+    aberta = aberta && audiosDa(a).every(function(c){ return ouvido(c).feito; });
+    return bloco;
+  }));
+  $('regra').hidden=responsavel;
+}
+
+$('abrir-resp').onclick=function(){
+  var f=$('form-resp'); f.hidden=!f.hidden;
+  this.setAttribute('aria-expanded', String(!f.hidden));
+  if(!f.hidden) $('codigo-resp').focus();
+};
+$('form-resp').onsubmit=async function(ev){
+  ev.preventDefault();
+  var codigo=$('codigo-resp').value.trim(), aviso=$('aviso-resp');
+  aviso.textContent='';
+  try{ await Cripto.decifrar(codigo,BLOCOS[3]); }
+  catch(e){ aviso.textContent = codigoErrado(e) ? 'Código incorreto' : 'Não foi possível verificar. Recarregue a página.'; return; }
+  guardar(3,codigo); responsavel=true; desenharAulas();
+};
+desenharAulas();
+(async function(){
+  var c=guardado(3);
+  if(!c) return;
+  try{ await Cripto.decifrar(c,BLOCOS[3]); responsavel=true; desenharAulas(); }
+  catch(e){ if(codigoErrado(e)) guardar(3,null); }
+})();
 
 /* ── telas: boas-vindas → curso (#aulas) ── */
 function rota(){
@@ -331,6 +418,7 @@ async function abrirLeitor(nome,f){
   var minha=++vez;
   $('leitor-titulo').textContent=nome;
   prepararDownload($('leitor-baixar'), f);
+  $('leitor-baixar').hidden=!baixavel(f);
   leitor.classList.toggle('som', f.tipo==='audio/mp4');
   recado('Carregando…');
   leitor.showModal();
@@ -340,7 +428,7 @@ async function abrirLeitor(nome,f){
     var url=await obter(f);
     if(minha!==vez) return;
     if(f.tipo==='audio/mp4'){
-      quadro.replaceChildren(tocador(url));
+      quadro.replaceChildren(tocador(url,f,nome));
     }else{
       await mostrarPdf(url,minha);
     }
@@ -356,7 +444,7 @@ function relogio(s){
   return (h ? h+':'+d(m) : m)+':'+d(s%60);
 }
 
-function tocador(url){
+function tocador(url,f,nome){
   var caixa=el('div','tocador'), som=el('audio'), barra=el('input'), tempos=el('div','tempos'),
       agora=el('span','','0:00'), total=el('span','','--:--'), cmd=el('div','comandos'),
       volta=el('button','volta','−15s'), tocar=el('button','tocar'), avanca=el('button','','+15s'), vel=el('button','vel','1×');
@@ -375,6 +463,30 @@ function tocador(url){
     barra.setAttribute('aria-valuetext',relogio(som.currentTime));
     agora.textContent=relogio(som.currentTime); total.textContent=relogio(som.duration);
   }
+  /* progresso: conta só o que tocou (arrastar a barra não conta) */
+  var chave=f.chave, base=chave ? ler(chave) : null, retomou=false, gravado=0;
+  function registrar(){
+    if(!chave || !som.duration) return;
+    var tocados=[];
+    for(var i=0;i<som.played.length;i++) tocados.push([som.played.start(i),som.played.end(i)]);
+    var trechos=Progresso.juntar(base.trechos,tocados), parte=Progresso.fracao(trechos,som.duration);
+    var antes=ler(chave).feito, feito=antes || parte>=0.9;
+    salvar(chave,{trechos:trechos,parte:parte,pos:som.currentTime,feito:feito});
+    if(feito && !antes){ $('leitor-baixar').hidden=false; desenharAulas(); }
+  }
+  function retomar(){
+    if(retomou) return; retomou=true;
+    if(base && base.pos>5 && base.pos<som.duration-10) som.currentTime=base.pos;
+  }
+  /* tela de bloqueio e outros apps */
+  var midia=navigator.mediaSession;
+  if(midia){
+    midia.metadata=new MediaMetadata({title:nome, artist:'Curso Obreiro Aprovado', artwork:[{src:new URL('assets/logo.png',location.href).href, type:'image/png'}]});
+    var acoes={ play:function(){ som.play(); }, pause:function(){ som.pause(); },
+      seekbackward:function(){ volta.onclick(); }, seekforward:function(){ avanca.onclick(); },
+      seekto:function(d){ som.currentTime=d.seekTime; } };
+    Object.keys(acoes).forEach(function(a){ try{ midia.setActionHandler(a,acoes[a]); }catch(e){} });
+  }
   tocar.onclick=function(){ som.paused ? som.play().catch(function(){}) : som.pause(); };
   volta.onclick=function(){ som.currentTime=Math.max(0,som.currentTime-15); };
   avanca.onclick=function(){ som.currentTime=Math.min(som.duration||0,som.currentTime+15); };
@@ -384,12 +496,20 @@ function tocador(url){
   };
   vel.setAttribute('aria-label','Velocidade de reprodução');
   barra.oninput=function(){ if(som.duration){ som.currentTime=barra.value/1000*som.duration; mostra(); } };
-  som.onplay=som.onpause=botao;
-  som.ontimeupdate=som.onloadedmetadata=mostra;
+  som.onplay=botao;
+  som.onpause=som.onended=function(){ botao(); registrar(); };
+  som.onloadedmetadata=function(){ retomar(); mostra(); };
+  som.ontimeupdate=function(){
+    mostra();
+    if(Date.now()-gravado>5000){ gravado=Date.now(); registrar(); }
+  };
   som.onerror=function(){ recado('Não foi possível tocar aqui. Use o botão Baixar.'); };
   botao();
   tempos.append(agora,total); cmd.append(volta,tocar,avanca,vel); caixa.append(som,barra,tempos,cmd);
-  limpar=function(){ som.onerror=null; som.pause(); som.removeAttribute('src'); som.load(); };
+  limpar=function(){
+    registrar(); som.onerror=som.onpause=som.ontimeupdate=null; som.pause();
+    if(midia){ midia.metadata=null; Object.keys(acoes).forEach(function(a){ try{ midia.setActionHandler(a,null); }catch(e){} }); }
+    desenharAulas(); som.removeAttribute('src'); som.load(); };
   som.play().catch(function(){});
   return caixa;
 }

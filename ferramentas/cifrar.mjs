@@ -10,6 +10,7 @@ const codigos = JSON.parse(readFileSync(new URL('links-privados.json', raiz), 'u
 mkdirSync(new URL('arquivos/bloqueado/', raiz), { recursive: true });
 
 for (const [n, { codigo }] of Object.entries(codigos)) {
+  if (n === '3') { console.log(`3: '${await globalThis.Cripto.cifrar(codigo, { ok: true })}',`); continue; } // código do responsável
   for (const nome of readdirSync(new URL(`privado/${n}/`, raiz))) {
     const cifrado = await globalThis.Cripto.cifrarBytes(codigo, readFileSync(new URL(`privado/${n}/${nome}`, raiz)));
     writeFileSync(new URL(`arquivos/bloqueado/${nome.replace(/\.\w+$/, '')}.bin`, raiz), cifrado);
