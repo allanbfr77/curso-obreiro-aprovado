@@ -1,0 +1,24 @@
+# Obreiro Aprovado: GitHub Pages e novo visual
+
+**Intenção:** tirar o curso do Apps Script, publicar no GitHub Pages e aproximar o visual do invbotafogo.com.br.
+
+**Objetivos:** mesmo conteúdo (8 aulas, prova, encerramento, dois bloqueios, mesmos links); visual da igreja (fundo `#14110E`, cabeçalho `#0B0B0C`, dourado `#E6B23E`, texto `#F6F5F1`, Montserrat, botões em pílula, logo oficial salva no repositório).
+
+**Fora do escopo:** servidor, login, mudança de conteúdo, reescrever o histórico do git.
+
+**Restrições:** um `index.html` estático, sem build; o repositório é público.
+
+## Abordagens para os códigos
+
+1. Manter em texto puro: simples, mas códigos e links legíveis no repositório.
+2. **Cifrar os links bloqueados com o próprio código (escolhida):** impede a leitura direta; não resiste a força bruta.
+3. Servidor que valida o código: proteção real, porém sai do GitHub Pages.
+
+## Como
+
+- AES-GCM com chave derivada por PBKDF2 (WebCrypto). O código não fica no repositório.
+- `ferramentas/cifrar.mjs` gera os blocos cifrados a partir de `links-privados.json`, ignorado pelo git.
+- O código digitado fica no `localStorage` para manter a liberação entre visitas.
+- Publicação: GitHub Pages, branch `main`, raiz.
+
+**A critério de quem implementa:** espaçamentos, ícones, estados de foco e layout no celular.
