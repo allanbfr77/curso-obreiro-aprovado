@@ -139,8 +139,10 @@ header .miolo:has(#voltar[hidden]) nav{display:none}
 footer{text-align:center}
 
 /* ── aulas em sequência ── */
-.nome small{display:block;margin-top:.35rem;line-height:1.3;color:var(--suave);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.nome small{display:block;margin-top:.35rem;line-height:1.3;color:var(--suave);font-size:.75rem;font-weight:500;font-variant-numeric:tabular-nums}
 .nome small.ok{color:#6FD08C}
+/* com status embaixo, o ícone acompanha a linha do nome (metade da altura do status + margem) */
+.materiais li:has(small)>.ico{transform:translateY(-.6625rem)}
 .materiais .btn:disabled{opacity:.45;cursor:not-allowed;color:var(--suave);background:none}
 .aviso-aula{display:flex;align-items:center;gap:.5rem;color:var(--suave);font-size:.875rem;padding-block:.6rem}
 .aula.fechada h3{color:var(--suave)}
