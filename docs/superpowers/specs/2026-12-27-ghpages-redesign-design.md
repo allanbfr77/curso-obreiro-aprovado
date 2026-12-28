@@ -22,3 +22,9 @@
 - Publicação: GitHub Pages, branch `main`, raiz.
 
 **A critério de quem implementa:** espaçamentos, ícones, estados de foco e layout no celular.
+
+## Mudança aprovada: arquivos no repositório
+
+Substitui o uso de links do Drive. Aulas em `arquivos/`; prova, mensagem final e apostila completa cifradas em `arquivos/bloqueado/` (AES-GCM com o código). Áudio no player do navegador, PDF com PDF.js (jsDelivr).
+
+Para trocar um código ou arquivo bloqueado: ajustar `links-privados.json` e os originais em `privado/1/` e `privado/2/` (fora do git), rodar `node ferramentas/cifrar.mjs` e colar os blocos no `index.html`.

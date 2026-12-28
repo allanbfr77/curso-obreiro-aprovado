@@ -9,20 +9,30 @@
       base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
 
-  async function cifrar(codigo, dados) {
+  /* formato: salt(16) + iv(12) + texto cifrado */
+  async function cifrarBytes(codigo, claro) {
     var salt = crypto.getRandomValues(new Uint8Array(16));
     var iv = crypto.getRandomValues(new Uint8Array(12));
-    var cifrado = new Uint8Array(await crypto.subtle.encrypt(
-      { name: 'AES-GCM', iv: iv }, await chave(codigo, salt), texto.encode(JSON.stringify(dados))));
-    return btoa(String.fromCharCode.apply(null, [].concat(Array.from(salt), Array.from(iv), Array.from(cifrado))));
+    var cifrado = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, await chave(codigo, salt), claro));
+    var saida = new Uint8Array(28 + cifrado.length);
+    saida.set(salt, 0); saida.set(iv, 16); saida.set(cifrado, 28);
+    return saida;
+  }
+
+  async function decifrarBytes(codigo, bytes) {
+    return new Uint8Array(await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: bytes.slice(16, 28) }, await chave(codigo, bytes.slice(0, 16)), bytes.subarray(28)));
+  }
+
+  async function cifrar(codigo, dados) {
+    var bytes = await cifrarBytes(codigo, texto.encode(JSON.stringify(dados)));
+    return btoa(Array.from(bytes, function (b) { return String.fromCharCode(b); }).join(''));
   }
 
   async function decifrar(codigo, bloco) {
     var bytes = Uint8Array.from(atob(bloco), function (c) { return c.charCodeAt(0); });
-    var claro = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: bytes.slice(16, 28) }, await chave(codigo, bytes.slice(0, 16)), bytes.slice(28));
-    return JSON.parse(new TextDecoder().decode(claro));
+    return JSON.parse(new TextDecoder().decode(await decifrarBytes(codigo, bytes)));
   }
 
-  raiz.Cripto = { cifrar: cifrar, decifrar: decifrar };
+  raiz.Cripto = { cifrar: cifrar, decifrar: decifrar, cifrarBytes: cifrarBytes, decifrarBytes: decifrarBytes };
 })(globalThis);
