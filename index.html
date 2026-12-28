@@ -52,18 +52,15 @@ h2{font-size:clamp(1.25rem,4.5vw,1.5rem);font-weight:600;letter-spacing:-.015em;
 .estado.on .ico{stroke-width:2.25}
 
 .aula{display:grid;gap:.25rem 2rem;padding-block:1.5rem;border-bottom:1px solid var(--fio)}
-.aula-nome{display:flex;gap:.9rem;align-items:baseline}
-.num{color:var(--ouro);font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:2.25rem}
-.aula h3{font-size:1rem;font-weight:600;line-height:1.45}
+.aula h3{font-size:1.0625rem;font-weight:600;line-height:1.4}
+.aula h3+p{color:var(--suave);font-size:.875rem}
 @media (min-width:720px){.aula{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.aula-nome{padding-top:.75rem}}
 
 .materiais{list-style:none;min-width:0}
 .materiais li{display:flex;align-items:center;gap:.75rem;padding-block:.4rem}
 .materiais li+li{border-top:1px solid var(--fio)}
 .materiais li>.ico{color:var(--suave)}
-.nome{flex:1;min-width:0;line-height:1.35}
-.nome b{display:block;font-size:.9375rem;font-weight:500}
-.nome span{display:block;font-size:.8125rem;color:var(--suave)}
+.nome{flex:1;min-width:0;font-size:.9375rem;font-weight:500;line-height:1.35}
 .materiais .ler{min-width:4.75rem}
 
 .trava{padding-top:1.5rem}
@@ -99,13 +96,18 @@ body:has(dialog[open]){overflow:hidden}
   html{font-size:112.5%}
   header img{width:148px}
   .finais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem;align-items:start}
-  #lista-aulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
-  #lista-aulas .aula{grid-template-columns:minmax(0,1fr);align-content:start}
-  #lista-aulas .aula:first-child{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  #lista-aulas .aula:not(:first-child) .aula-nome{padding-top:0}
+  .trava>p{min-height:3.2em}
 }
+/* tela larga: uma aula por linha, materiais em colunas alinhadas */
 @media (min-width:1200px){
-  #lista-aulas{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.75rem}
+  .aula{grid-template-columns:13rem minmax(0,1fr);column-gap:2rem;align-items:center;padding-block:1.1rem}
+  .aula .materiais li{gap:.5rem}
+  .aula .nome{white-space:nowrap}
+  .aula .materiais .ler{min-width:4.25rem;padding-inline:.75rem}
+  .trava>p{min-height:0}
+  .aula-nome{padding-top:0}
+  .aula .materiais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.75rem}
+  .aula .materiais li+li{border-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -185,7 +187,7 @@ var BLOCOS = {
 var ETAPAS = {
   1: { titulo:'Primeiro bloqueio', texto:'Informe o código recebido para liberar a avaliação.',
        itens:function(l){ return [['Prova Final','doc',l.prova,'gdoc']]; } },
-  2: { titulo:'Segundo bloqueio', texto:'Mensagem final e apostila completa. Informe o segundo código.',
+  2: { titulo:'Segundo bloqueio', texto:'Informe o segundo código para liberar o material final.',
        itens:function(l){ return [['Mensagem final','audio',l.audio],['Apostila completa','doc',l.apostila]]; } }
 };
 
@@ -210,7 +212,7 @@ function materiais(itens,aula){
     var acao = icon==='audio' ? 'Ouvir' : 'Ler';
     var completo = aula ? nome+', '+aula : nome;
     var li=el('li'), texto=el('div','nome'), ler=el('button','btn ler',acao), baixar=el('a','btn icone');
-    texto.append(el('b','',nome), el('span','', icon==='audio' ? 'Gravação' : 'Leitura'));
+    texto.textContent=nome;
     ler.type='button';
     ler.setAttribute('aria-label',acao+' '+completo);
     ler.onclick=function(){ abrirLeitor(completo, u); };
@@ -227,8 +229,10 @@ function materiais(itens,aula){
 AULAS.forEach(function(a){
   var bloco=el('article','aula'), cab=el('div','aula-nome'), itens=[['Apostila','doc',a[2]]];
   a[3].forEach(function(id,i){ itens.push([a[3].length>1 ? 'Áudio '+(i+1) : 'Áudio','audio',id]); });
-  cab.append(el('span','num',a[0]), el('h3','',a[1]));
-  bloco.append(cab, materiais(itens, a[0]==='1–2' ? 'Aulas 1 e 2' : 'Aula '+a[0]));
+  var numero = a[0]==='1–2' ? 'Aulas 1 e 2' : 'Aula '+a[0];
+  cab.append(el('h3','',numero));
+  if(a[1]!==numero) cab.append(el('p','',a[1]));
+  bloco.append(cab, materiais(itens, numero));
   $('lista-aulas').appendChild(bloco);
 });
 
