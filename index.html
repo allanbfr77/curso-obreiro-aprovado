@@ -46,7 +46,10 @@ main{padding-bottom:4.5rem}
 section{padding-top:clamp(2.75rem,8vw,4rem);scroll-margin-top:0}
 .cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;padding-bottom:.9rem;border-bottom:1px solid var(--fio-2)}
 h2{font-size:clamp(1.25rem,4.5vw,1.5rem);font-weight:600;letter-spacing:-.015em;line-height:1.3}
-.estado{color:var(--suave);font-size:.8125rem;font-weight:500}
+.estado{display:inline-flex;align-items:center;gap:.4rem;color:var(--suave);font-size:.8125rem;font-weight:500}
+.estado .ico{width:1rem;height:1rem}
+.estado.on{color:#6FD08C;font-weight:600}
+.estado.on .ico{stroke-width:2.25}
 
 .aula{display:grid;gap:.25rem 2rem;padding-block:1.5rem;border-bottom:1px solid var(--fio)}
 .aula-nome{display:flex;gap:.9rem;align-items:baseline}
@@ -88,7 +91,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 dialog iframe{flex:1;width:100%;min-height:0;border:0;background:#000}
 @media (min-width:600px){.barra h2{flex:1}.barra .btn{flex:none;padding-inline:1rem}}
 @media (max-width:599px),(max-height:500px){
-  dialog{width:100%;height:100%;height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  dialog{width:100%;height:100%;height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 }
 body:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -100,6 +103,8 @@ body:has(dialog[open]){overflow:hidden}
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8.5 13h7M8.5 16.5h4.5"/></symbol>
   <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></symbol>
   <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
   <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </svg>
 
@@ -183,18 +188,19 @@ function urls(id, tipo){
 }
 
 /* ── lista de materiais: ouvir/ler no site + baixar ── */
-function materiais(itens){
+function materiais(itens,aula){
   var ul = el('ul','materiais');
   itens.forEach(function(item){
     var nome=item[0], icon=item[1], id=item[2], tipo=item[3], u=urls(id,tipo);
     var acao = icon==='audio' ? 'Ouvir' : 'Ler';
+    var completo = aula ? nome+', '+aula : nome;
     var li=el('li'), texto=el('div','nome'), ler=el('button','btn ler',acao), baixar=el('a','btn icone');
     texto.append(el('b','',nome), el('span','', icon==='audio' ? 'Gravação' : 'Leitura'));
     ler.type='button';
-    ler.setAttribute('aria-label',acao+' '+nome.toLowerCase());
-    ler.onclick=function(){ abrirLeitor(nome, u); };
+    ler.setAttribute('aria-label',acao+' '+completo);
+    ler.onclick=function(){ abrirLeitor(completo, u); };
     baixar.href=u.baixar;
-    baixar.setAttribute('aria-label','Baixar '+nome.toLowerCase());
+    baixar.setAttribute('aria-label','Baixar '+completo);
     baixar.title='Baixar';
     baixar.appendChild(icone('baixar'));
     li.append(icone(icon), texto, ler, baixar);
@@ -207,13 +213,14 @@ AULAS.forEach(function(a){
   var bloco=el('article','aula'), cab=el('div','aula-nome'), itens=[['Apostila','doc',a[2]]];
   a[3].forEach(function(id,i){ itens.push([a[3].length>1 ? 'Áudio '+(i+1) : 'Áudio','audio',id]); });
   cab.append(el('span','num',a[0]), el('h3','',a[1]));
-  bloco.append(cab, materiais(itens));
+  bloco.append(cab, materiais(itens, a[0]==='1–2' ? 'Aulas 1 e 2' : 'Aula '+a[0]));
   $('lista-aulas').appendChild(bloco);
 });
 
 /* ── leitor/player ── */
 var leitor=$('leitor');
 function abrirLeitor(nome,u){
+  if(!leitor.showModal){ location.href=u.drive; return; }
   $('leitor-titulo').textContent=nome;
   $('leitor-baixar').href=u.baixar;
   $('leitor-drive').href=u.drive;
@@ -232,11 +239,17 @@ addEventListener('popstate',function(){ if(leitor.open) leitor.close(); });
 /* ── bloqueios ── */
 function guardar(n,codigo){ try{ codigo ? localStorage.setItem('oa_c'+n,codigo) : localStorage.removeItem('oa_c'+n); }catch(e){} }
 function guardado(n){ try{ return localStorage.getItem('oa_c'+n); }catch(e){ return null; } }
-function estado(n,txt){ $('estado-'+n).textContent=txt; }
+/* AES-GCM lança OperationError quando o código não abre o bloco. */
+function codigoErrado(e){ return e && e.name==='OperationError'; }
+function estado(n,aberto){
+  var e=$('estado-'+n);
+  e.classList.toggle('on',aberto);
+  e.replaceChildren(icone(aberto?'check':'cadeado'), aberto?'Liberado':'Bloqueado');
+}
 
 function trancar(n){
   var etapa=ETAPAS[n], caixa=$('trava-'+n);
-  estado(n,'Bloqueado');
+  estado(n,false);
   var form=el('form'), campo=el('div','campo'), input=el('input'), olho=el('button','olho'), ok=el('button','btn ouro','Liberar');
   var aviso=el('p','aviso'); aviso.setAttribute('role','alert');
   input.type='password'; input.placeholder='Código'; input.maxLength=24; input.inputMode='numeric'; input.autocomplete='off';
@@ -250,6 +263,7 @@ function trancar(n){
     try{ links=await Cripto.decifrar(codigo,BLOCOS[n]); }
     catch(e){
       ok.disabled=false; ok.textContent='Liberar';
+      if(!codigoErrado(e)){ aviso.textContent='Não foi possível verificar. Recarregue a página.'; return; }
       aviso.textContent='Código incorreto'; input.value=''; input.focus(); return;
     }
     guardar(n,codigo); liberar(n,links);
@@ -259,7 +273,7 @@ function trancar(n){
 }
 
 function liberar(n,links){
-  estado(n,'Liberado');
+  estado(n,true);
   var caixa=el('div','liberado'), btn=el('button','btn','Bloquear novamente');
   btn.type='button';
   btn.onclick=function(){ guardar(n,null); trancar(n); };
@@ -272,7 +286,7 @@ function liberar(n,links){
   var codigo=guardado(n);
   if(!codigo) return;
   try{ liberar(n, await Cripto.decifrar(codigo,BLOCOS[n])); }
-  catch(e){ guardar(n,null); }
+  catch(e){ if(codigoErrado(e)) guardar(n,null); }
 });
 </script>
 </body>

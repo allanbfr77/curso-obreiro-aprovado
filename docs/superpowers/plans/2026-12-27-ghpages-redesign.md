@@ -32,7 +32,7 @@
 
 **Interfaces:** `cripto.js` expõe em `globalThis.Cripto`: `cifrar(codigo: string, dados: object): Promise<string>` e `decifrar(codigo: string, bloco: string): Promise<object>` (rejeita com código errado). `bloco` = base64 de salt(16) + iv(12) + texto cifrado. PBKDF2-SHA256, 600000 iterações. `decifrar` aplica `trim()` no código.
 
-- [ ] Teste (`node --test ferramentas/`), com códigos fictícios: ida e volta devolve o mesmo objeto; `decifrar(' 1234 ', bloco)` abre; `decifrar('9999', bloco)` rejeita. Rodar e ver falhar.
+- [ ] Teste (`node --test ferramentas/cripto.test.mjs`), com códigos fictícios: ida e volta devolve o mesmo objeto; `decifrar(' 1234 ', bloco)` abre; `decifrar('9999', bloco)` rejeita. Rodar e ver falhar.
 - [ ] Implementar `cripto.js` e `cifrar.mjs` (lê `links-privados.json` no formato `{"1":{"codigo":"","links":{}},"2":{...}}` e imprime os dois blocos).
 - [ ] Rodar o teste: 3 passam.
 - [ ] Commit.
