@@ -107,11 +107,10 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 body:has(dialog[open]){overflow:hidden}
 .materiais .btn{border-color:transparent;color:var(--ouro)}
 .materiais .btn:hover{border-color:transparent;color:var(--ouro-claro);background:rgba(230,178,62,.09)}
-@media (min-width:900px){
-  header .miolo{justify-content:center;position:relative}
-  header nav{position:absolute;right:max(var(--lado),env(safe-area-inset-right))}
-  footer{text-align:center}
-}
+/* logo centralizada só na tela de orientações (sem o link ao lado) */
+header .miolo:has(#voltar[hidden]){justify-content:center}
+header .miolo:has(#voltar[hidden]) nav{display:none}
+footer{text-align:center}
 
 /* ── desktop: aproveita a largura ── */
 @media (min-width:900px){
