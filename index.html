@@ -36,7 +36,7 @@ h1{font-size:clamp(1.85rem,6vw,3rem);font-weight:600;letter-spacing:-.025em;line
 .abertura p{margin:1rem 0 0;max-width:46ch;color:var(--suave)}
 .passos{list-style:none;counter-reset:passo;border-top:1px solid var(--fio-2)}
 .passos li{counter-increment:passo;display:grid;grid-template-columns:2.25rem 1fr;gap:0 .75rem;padding-block:1.25rem;border-bottom:1px solid var(--fio)}
-.passos li::before{content:counter(passo);grid-row:span 3;color:var(--ouro);font-weight:600;font-variant-numeric:tabular-nums}
+.passos li::before{content:counter(passo);grid-row:span 3;align-self:start;color:var(--ouro);font-weight:600;font-variant-numeric:tabular-nums}
 .passos h2{grid-column:2;font-size:1.0625rem}
 .passos strong{color:var(--texto);font-weight:600}
 .passos li p{grid-column:2;margin:.3rem 0 0;font-size:.9375rem;max-width:56ch}
@@ -199,7 +199,7 @@ footer{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webk
     <noscript><p>Ative o JavaScript para acessar o curso.</p></noscript>
   </div>
   <ol class="passos">
-    <li><h2>Estude as aulas</h2><p>O curso é composto por oito aulas, cada uma acompanhada de apostila e áudio. O acesso à aula seguinte será liberado após a reprodução de, no mínimo, 90% do áudio da aula anterior. O download do áudio também estará disponível nesse momento.</p></li>
+    <li><h2>Estude as aulas</h2><p>O curso é composto por oito aulas, cada uma acompanhada de apostila e áudio. O acesso à aula seguinte será liberado após a reprodução de, no mínimo, 90% do áudio da aula anterior. Nas aulas 1 e 2, essa regra vale para os dois áudios. O download de cada áudio estará disponível após a sua conclusão.</p><p>É possível ler a apostila e ouvir o áudio ao mesmo tempo.</p></li>
     <li><h2>Realize a prova final</h2><p>A prova final será liberada automaticamente após a conclusão das oito aulas, com a reprodução de, no mínimo, 90% de cada áudio.</p><p>A prova deverá ser realizada de forma manuscrita. As respostas poderão ser registradas em uma folha avulsa.</p></li>
     <li><h2>Conclua o curso</h2><p>O código de acesso será disponibilizado após a realização da prova final. Entre em contato com o responsável pelo curso para recebê-lo e obter a liberação da mensagem de encerramento e da apostila completa.</p><p><strong>Importante:</strong> o código de acesso é pessoal e não deve ser compartilhado.</p></li>
   </ol>
